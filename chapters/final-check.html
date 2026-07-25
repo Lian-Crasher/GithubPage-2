@@ -99,7 +99,22 @@
             </label>
           </fieldset>
           <fieldset class="quiz-card">
-            <legend>11. 图像填空：s-t 图像中一段水平线表示物体处于什么状态？</legend>
+            <legend>11. 图像填空：s-t 图像中，纵轴 s 表示物体已通过的路程。图中标出的水平线段表示物体处于什么状态？</legend>
+            <div class="quiz-figure" aria-label="路程时间图像中标出一段水平线">
+              <svg viewBox="0 0 320 170" role="img" aria-labelledby="finalRestGraphTitle">
+                <title id="finalRestGraphTitle">物体先运动，随后路程随时间不再增加</title>
+                <line class="axis-line" x1="52" y1="132" x2="292" y2="132" />
+                <line class="axis-line" x1="52" y1="132" x2="52" y2="24" />
+                <text class="axis-text" x="284" y="154">t/s</text>
+                <text class="axis-text" x="20" y="32">s/m</text>
+                <text class="axis-text" x="38" y="150">0</text>
+                <polyline class="quiz-graph-line primary" points="52,132 142,72 256,72" />
+                <line class="quiz-graph-line secondary" x1="142" y1="72" x2="256" y2="72" />
+                <line class="guide-line" x1="142" y1="132" x2="142" y2="72" />
+                <line class="guide-line" x1="256" y1="132" x2="256" y2="72" />
+                <text class="graph-tag secondary" x="168" y="58">路程不变</text>
+              </svg>
+            </div>
             <label class="quiz-text-row">
               这一段物体
               <input class="quiz-text-input" type="text" name="f11" autocomplete="off" />
@@ -107,6 +122,7 @@
           </fieldset>
           <fieldset class="quiz-card">
             <legend>12. 排序：测液体密度时，怎样能减少烧杯残留造成的误差？</legend>
+            <p class="quiz-help">不要把“原来烧杯里的液体质量”直接除以量筒体积；要计算真正倒入量筒的那部分液体质量。</p>
             <div class="quiz-select-stack">
               <label>
                 第 1 步
@@ -163,7 +179,7 @@
                 </select>
               </label>
               <label>
-                从焦点方向射向凸透镜的光线
+                通过凸透镜物方焦点后射向透镜的光线
                 <select data-match-group="f13" data-match-key="focus">
                   <option value="">请选择</option>
                   <option value="focus">折射后通过另一侧焦点</option>
@@ -185,10 +201,10 @@
           <fieldset class="quiz-card">
             <legend>14. 多选：下列哪些实验情况会让测得密度偏小？</legend>
             <p class="quiz-help">从 ρ = m / V 判断质量和体积谁偏了。</p>
-            <label><input type="checkbox" name="f14" value="bean-gap" /> 直接量红豆总体积时把空隙算进去</label>
-            <label><input type="checkbox" name="f14" value="wet-stone" /> 石块表面带水就去称质量</label>
-            <label><input type="checkbox" name="f14" value="big-volume" /> 量筒体积读数偏大</label>
-            <label><input type="checkbox" name="f14" value="correct-unit" /> 正确把单位换成国际单位</label>
+            <label><input type="checkbox" name="f14" value="bean-gap" /> 把红豆倒入量筒，直接把“红豆和空隙的总体积”当作红豆体积</label>
+            <label><input type="checkbox" name="f14" value="wet-stone" /> 小石块表面带水就放到天平上称质量</label>
+            <label><input type="checkbox" name="f14" value="big-volume" /> 用排水法测小石块体积时，量筒读数偏大，导致算出的体积偏大</label>
+            <label><input type="checkbox" name="f14" value="correct-unit" /> 只是把结果从 g/cm³ 正确换算成 kg/m³</label>
           </fieldset>
           <fieldset class="quiz-card">
             <legend>15. 多选：关于近视和远视，下列说法正确的是？</legend>
@@ -199,11 +215,11 @@
             <label><input type="checkbox" name="f15" value="hyperopia-convex" /> 远视眼通常用凸透镜矫正</label>
           </fieldset>
           <fieldset class="quiz-card">
-            <legend>16. 多选：观察距离参考点的 s-t 图像，下列判断正确的是？</legend>
-            <p class="quiz-help">纵轴表示距离参考点 O 的距离；比较 0 到 5 s 的平均速度，要看这段时间内距离变化了多少。</p>
+            <legend>16. 多选：A、B 沿同一直线始终背离参考点 O 运动，途中没有折返。观察距离参考点的 s-t 图像，下列判断正确的是？</legend>
+            <p class="quiz-help">纵轴表示距离参考点 O 的距离；在这个限定情境中，0 到 5 s 的路程等于距离 O 的变化量。</p>
             <div class="quiz-figure" aria-label="A 和 B 距离参考点的时间图像">
               <svg viewBox="0 0 320 180" role="img" aria-labelledby="stGraphTitle">
-                <title id="stGraphTitle">A 从参考点到 10 米处，B 从 5 米处到 10 米处，时间都是 5 秒</title>
+                <title id="stGraphTitle">A 从参考点沿直线远离到 10 米处，B 从 5 米处沿同方向远离到 10 米处，时间都是 5 秒</title>
                 <line class="axis-line" x1="52" y1="138" x2="292" y2="138" />
                 <line class="axis-line" x1="52" y1="138" x2="52" y2="24" />
                 <text class="axis-text" x="286" y="160">t/s</text>
@@ -236,8 +252,8 @@
                 <title id="mvGraphTitle">图中只给出乙纯水和甲百分之七十五酒精消毒液两条参考线</title>
                 <line class="axis-line" x1="52" y1="138" x2="292" y2="138" />
                 <line class="axis-line" x1="52" y1="138" x2="52" y2="24" />
-                <text class="axis-text" x="286" y="160">V</text>
-                <text class="axis-text" x="28" y="32">m</text>
+                <text class="axis-text" x="276" y="160">V/mL</text>
+                <text class="axis-text" x="18" y="32">m/g</text>
                 <text class="axis-text" x="37" y="156">0</text>
                 <line class="quiz-graph-line water" x1="52" y1="138" x2="255" y2="42" />
                 <line class="quiz-graph-line primary" x1="52" y1="138" x2="255" y2="70" />
@@ -245,9 +261,9 @@
                 <text class="graph-tag primary" x="262" y="74">甲 75%</text>
               </svg>
             </div>
-            <label><input type="radio" name="f17" value="between" /> 在甲线和乙线之间，因为浓度更高所以密度更大</label>
+            <label><input type="radio" name="f17" value="between" /> 在甲线和乙线之间，因为相同体积时质量比甲更大</label>
             <label><input type="radio" name="f17" value="same" /> 与甲线重合，因为都是酒精消毒液</label>
-            <label><input type="radio" name="f17" value="below" /> 在甲线下方，因为 90% 酒精含水更少、密度更小</label>
+            <label><input type="radio" name="f17" value="below" /> 在甲线下方，因为相同体积时质量比甲更小</label>
           </fieldset>
           <fieldset class="quiz-card">
             <legend>18. 多选：大烧杯中的水已沸腾，小烧杯中的水最终稳定在 95℃ 且没有沸腾。下列分析正确的是？</legend>
@@ -258,10 +274,11 @@
             <label><input type="checkbox" name="f18" value="must-boil" /> 只要外面大烧杯沸腾，小烧杯中的水就一定会沸腾</label>
           </fieldset>
           <fieldset class="quiz-card">
-            <legend>19. 图像填空：凸透镜成像实验中，当 u = v = 20 cm 时，焦距 f 是多少 cm？</legend>
-            <div class="quiz-figure" aria-label="u-v 图像中 u 等于 v 等于 20 厘米">
+            <legend>19. 图像填空：在蜡烛、凸透镜、光屏实验中，光屏上得到清晰的倒立等大实像。此时物距 u = 20 cm、像距 v = 20 cm，焦距 f 是多少 cm？</legend>
+            <p class="quiz-help">u 表示蜡烛到透镜的距离，v 表示光屏上清晰像到透镜的距离。</p>
+            <div class="quiz-figure" aria-label="凸透镜成像实验中 u 等于 v 等于 20 厘米">
               <svg viewBox="0 0 320 180" role="img" aria-labelledby="uvGraphTitle">
-                <title id="uvGraphTitle">u-v 图像中标出 u 等于 v 等于 20 厘米的数据点</title>
+                <title id="uvGraphTitle">凸透镜成倒立等大实像时 u 等于 v 等于 20 厘米</title>
                 <line class="axis-line" x1="52" y1="138" x2="292" y2="138" />
                 <line class="axis-line" x1="52" y1="138" x2="52" y2="24" />
                 <text class="axis-text" x="286" y="160">u/cm</text>
@@ -282,7 +299,7 @@
           </fieldset>
           <fieldset class="quiz-card">
             <legend>20. 多选：阅读题中，古琴和排箫演奏同一个音，下列说法正确的是？</legend>
-            <p class="quiz-help">测量发现：两种乐器演奏该音时基频都约为 440 Hz，但波形细节不同；保持琴弦材料和张紧程度不变，把发声长度缩短后，测得频率升高到约 520 Hz。</p>
+            <p class="quiz-help">测量发现：两种乐器演奏该音时基频都约为 440 Hz，但波形细节不同；使用同一根琴弦并保持张紧程度不变，把有效发声长度缩短后，测得频率升高到约 520 Hz。</p>
             <label><input type="checkbox" name="f20" value="same-pitch" /> 两者的音调相同</label>
             <label><input type="checkbox" name="f20" value="different-timbre" /> 两者的音色不同</label>
             <label><input type="checkbox" name="f20" value="short-high" /> 同种琴弦通常越短，振动越快，音调越高</label>
@@ -300,6 +317,6 @@
 
     <script src="../scripts/common.js?v=14"></script>
     <script src="../scripts/physics-units.js?v=1"></script><script src="../scripts/quiz.js?v=13"></script>
-    <script src="../scripts/final-check.js?v=5"></script>
+    <script src="../scripts/final-check.js?v=6"></script>
   </body>
 </html>
