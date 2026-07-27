@@ -138,6 +138,7 @@ a {
 
 .chapter-nav a {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   min-height: 44px;
   padding: 8px 10px;
@@ -5343,6 +5344,68 @@ main > section[id]:not(.chapter-showcase) {
 }
 
 @media (max-width: 560px) {
+  .topbar {
+    gap: 6px 10px;
+    min-height: 60px;
+    padding: 8px 14px;
+    transition: padding 160ms ease;
+  }
+
+  .semester-nav {
+    padding: 2px;
+  }
+
+  .semester-nav a {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+
+  .chapter-nav {
+    gap: 4px;
+  }
+
+  .chapter-nav a {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 7px 10px;
+  }
+
+  .topbar.is-compact {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 4px;
+  }
+
+  .topbar.is-compact .brand,
+  .topbar.is-compact .semester-nav {
+    display: none;
+  }
+
+  .topbar.is-compact .chapter-nav {
+    grid-column: 1;
+  }
+
+  body[data-page="home"] .topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  body[data-page="home"] .chapter-nav {
+    display: none;
+  }
+
+  body[data-page="home"] .topbar.is-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-page="home"] .topbar.is-compact .brand {
+    display: none;
+  }
+
+  body[data-page="home"] .topbar.is-compact .semester-nav {
+    display: flex;
+    justify-self: center;
+  }
+
   .quiz-progress {
     position: static;
     gap: 10px;
@@ -5449,7 +5512,22 @@ main > section[id]:not(.chapter-showcase) {
   }
 
   .hero {
-    min-height: 820px;
+    min-height: 660px;
+  }
+
+  .hero-content {
+    padding: 36px 0 92px;
+  }
+
+  .hero-copy {
+    margin-top: 16px;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    gap: 8px;
+    margin-top: 20px;
   }
 
   .hero-peek {

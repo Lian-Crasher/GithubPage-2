@@ -98,9 +98,9 @@ const volume2QuizConfigs = {
     questionTypes: { p5: "text", p7: "text", p11: "multi", p12: "order", p13: "multi" },
     levels: [
       { id: "basic", title: "基础", description: "概念、单位与基本规律", questionKeys: ["p1", "p2", "p3", "p4"], passScore: 3 },
-      { id: "application", title: "应用", description: "公式计算与生活解释", questionKeys: ["p5", "p6", "p7"], passScore: 2 },
-      { id: "inquiry", title: "探究", description: "实验现象与装置过程", questionKeys: ["p8", "p9", "p10"], passScore: 2 },
-      { id: "challenge", title: "挑战", description: "控制变量与综合迁移", questionKeys: ["p11", "p12", "p13"], passScore: 2, required: false },
+      { id: "application", title: "应用", description: "公式计算与生活装置", questionKeys: ["p5", "p6", "p7", "p8"], passScore: 3 },
+      { id: "inquiry", title: "探究", description: "实验方法与装置过程", questionKeys: ["p9", "p10", "p11", "p12"], passScore: 3 },
+      { id: "challenge", title: "挑战", description: "压强计综合迁移", questionKeys: ["p13"], passScore: 1, required: false },
     ],
     hints: {
       p1: "压强等于压力除以受力面积。", p2: "压力不变，减小受力面积可增大压强。",
@@ -213,10 +213,10 @@ const volume2QuizConfigs = {
   "simple-machines": {
     quizId: "chapter12",
     levels: createChapterLayers({
-      basic: ["s1", "s2", "s4"],
-      application: ["s3", "s5", "s7"],
+      basic: ["s1", "s2", "s3", "s4"],
+      application: ["s5", "s6", "s7", "s11"],
       inquiry: ["s8", "s9", "s10"],
-      challenge: ["s6", "s11", "s12"],
+      challenge: ["s12"],
     }),
     answers: {
       s1: "a", s2: "a", s3: "a", s4: "a", s5: ["40", "40n", "40牛"], s6: "a", s7: "a",

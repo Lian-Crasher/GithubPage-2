@@ -69,6 +69,28 @@ function setupSiteNavigation() {
 
 setupSiteNavigation();
 
+function setupCompactMobileHeader() {
+  const topbar = document.querySelector(".topbar");
+  if (!topbar) return;
+
+  const mobileQuery = window.matchMedia("(max-width: 560px)");
+  let frame = null;
+
+  function updateHeader() {
+    frame = null;
+    topbar.classList.toggle("is-compact", mobileQuery.matches && window.scrollY > 120);
+  }
+
+  window.addEventListener("scroll", () => {
+    if (frame !== null) return;
+    frame = requestAnimationFrame(updateHeader);
+  }, { passive: true });
+  mobileQuery.addEventListener("change", updateHeader);
+  updateHeader();
+}
+
+setupCompactMobileHeader();
+
 document.querySelectorAll(".chapter-nav a[data-nav]").forEach((link) => {
   const isActive = link.dataset.nav === currentPage;
   link.classList.toggle("is-active", isActive);
@@ -236,18 +258,18 @@ var QUIZ_VERSIONS = {
   chapter1: 1,
   chapter2: 1,
   chapter3: 1,
-  half: 1,
+  half: 2,
   chapter4: 2,
   chapter5: 2,
   chapter6: 1,
   final: 1,
   chapter7: 2,
   chapter8: 2,
-  chapter9: 1,
+  chapter9: 2,
   chapter10: 1,
   chapter11: 2,
-  chapter12: 1,
-  final2: 1,
+  chapter12: 2,
+  final2: 2,
 };
 
 function getQuizVersion(quizId) {
