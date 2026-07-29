@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="九年级物理第十七章欧姆定律：电流与电压电阻的关系、欧姆定律、伏安法测电阻和串并联电路计算。" />
+    <title>第十七章 欧姆定律</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="../styles/main.css?v=62" />
+  </head>
+  <body data-page="ohms-law">
+    <header class="topbar"><a class="brand" href="../grade9.html#top"><span class="brand-mark">v</span><span>物理预习站</span></a><nav class="chapter-nav" aria-label="九年级章节导航"></nav></header>
+    <main>
+      <section class="chapter-showcase grade-nine-showcase"><img src="../assets/chapter17-ohms-law-hero.webp" alt="电学实验台上的电流表、电压表、电阻和滑动变阻器" width="1672" height="941" decoding="async" fetchpriority="high" /><div class="showcase-copy"><p class="eyebrow">九年级全一册 · 第十七章</p><h1>电流由什么共同决定？</h1><p>控制变量建立 I、U、R 的关系，再用欧姆定律计算、测量和分析串并联电路。</p></div></section>
+
+      <section class="learning-band" id="current-relation"><div class="section-head compact"><p class="eyebrow">第 1 节</p><h2>电流与电压、电阻的关系</h2><p>电阻一定时，导体中的电流与两端电压成正比；电压一定时，导体中的电流与电阻成反比。</p></div>
+        <div class="two-column grade-nine-learning-grid"><div class="knowledge-panel"><h3>控制变量才有结论</h3><dl class="concept-compare"><div><dt>研究 I 与 U</dt><dd>保持电阻不变，改变电压并记录电流。</dd></div><div><dt>研究 I 与 R</dt><dd>保持电阻两端电压不变，更换不同阻值。</dd></div><div><dt>多次测量</dt><dd>寻找普遍规律，不是为了求平均值减小误差。</dd></div></dl></div>
+          <div class="interactive-panel g9-sim" id="currentRelationLab"><div class="panel-topline"><h3>I-U 图像实验</h3><span class="tag">定值电阻</span></div><div class="g9-stage graph-stage"><span class="g9-stage-label">纵轴 I/A，横轴 U/V</span><svg class="g9-graph" viewBox="0 0 560 330" role="img" aria-label="定值电阻的电流电压图像"><g class="grid"><path d="M70 80V280M136.7 80V280M203.3 80V280M270 80V280M336.7 80V280M403.3 80V280M470 80V280M70 246.7H470M70 213.3H470M70 180H470M70 146.7H470M70 113.3H470M70 80H470"/></g><path class="axis" d="M70 68V280H490"/><path class="plot" id="iuPlot" d="M70 280L470 180"/><circle class="point" id="iuPoint" r="7" cx="270" cy="230"/><g class="graph-ticks"><text x="70" y="302">0</text><text x="136.7" y="302">1</text><text x="203.3" y="302">2</text><text x="270" y="302">3</text><text x="336.7" y="302">4</text><text x="403.3" y="302">5</text><text x="470" y="302">6</text><text x="55" y="284">0</text><text x="48" y="250">0.2</text><text x="48" y="217">0.4</text><text x="48" y="184">0.6</text><text x="48" y="151">0.8</text><text x="48" y="117">1.0</text><text x="48" y="84">1.2</text></g><text x="486" y="304">U/V</text><text x="24" y="78">I/A</text></svg></div><label class="slider-label" for="relationResistanceSlider">定值电阻 R <output id="relationResistanceOutput">10 Ω</output></label><input id="relationResistanceSlider" type="range" min="5" max="20" value="10" step="5" /><label class="slider-label" for="relationVoltageSlider">两端电压 U <output id="relationVoltageOutput">3.0 V</output></label><input id="relationVoltageSlider" type="range" min="0" max="6" value="3" step="0.5" /><div class="metric-result"><span>电流 I</span><strong id="relationCurrentOutput">0.30 A</strong></div><p class="feedback" id="relationFeedback"></p></div></div>
+      </section>
+
+      <section class="learning-band alt" id="ohms-law"><div class="section-head compact"><p class="eyebrow">第 2 节</p><h2>欧姆定律</h2><p>导体中的电流，跟导体两端的电压成正比，跟导体的电阻成反比。</p></div>
+        <div class="two-column grade-nine-learning-grid"><div class="interactive-panel g9-sim" id="ohmCalculator"><div class="panel-topline"><h3>三量关系计算器</h3><span class="tag">I=U/R</span></div><div class="g9-stage formula-stage"><span class="g9-stage-label">选择待求量，再调节已知量</span><div><span>电压 U</span><strong id="ohmVoltageCard">6.0 V</strong></div><div><span>电阻 R</span><strong id="ohmResistanceCard">20 Ω</strong></div><div><span>电流 I</span><strong id="ohmCurrentCard">0.30 A</strong></div></div><label class="slider-label" for="ohmVoltageSlider">电压 U <output id="ohmVoltageOutput">6.0 V</output></label><input id="ohmVoltageSlider" type="range" min="1" max="12" value="6" step="0.5" /><label class="slider-label" for="ohmResistanceSlider">电阻 R <output id="ohmResistanceOutput">20 Ω</output></label><input id="ohmResistanceSlider" type="range" min="5" max="50" value="20" step="5" /><p class="feedback" id="ohmFeedback"></p></div>
+          <div class="knowledge-panel"><h3>公式使用边界</h3><p class="formula-callout"><strong>I=U/R</strong><span>U、I、R 必须对应同一段导体、同一状态。</span></p><p class="note-callout">不能由 R=U/I 说“电阻随电压增大而增大”。对定值电阻，在温度不变时其阻值不因 U、I 改变。</p></div></div>
+      </section>
+
+      <section class="learning-band" id="resistance-measurement"><div class="section-head compact"><p class="eyebrow">第 3 节</p><h2>电阻的测量：伏安法</h2><p>用电压表测电阻两端电压，用电流表测通过电阻的电流，根据 R=U/I 计算阻值。</p></div>
+        <div class="two-column grade-nine-learning-grid"><div class="knowledge-panel"><h3>实验电路中的分工</h3><dl class="concept-compare"><div><dt>电压表</dt><dd>并联在待测电阻两端。</dd></div><div><dt>电流表</dt><dd>与待测电阻串联。</dd></div><div><dt>变阻器</dt><dd>保护电路并改变待测电阻两端电压。</dd></div></dl></div>
+          <div class="interactive-panel g9-sim" id="resistanceMeasureLab"><div class="panel-topline"><h3>记录三组数据</h3><span class="tag">待测约 12 Ω</span></div>
+            <div class="g9-stage circuit-diagram-stage"><span class="g9-stage-label">A 串联；V 只跨接在 Rₓ 两端</span>
+              <svg class="circuit-svg" viewBox="0 0 620 340" role="img" aria-label="电流表和滑动变阻器串联，电压表并联在待测电阻两端的伏安法电路">
+                <path class="wire" d="M100 80H130M170 80H192M248 80H365M485 80H530V250H465M335 250H170M140 250H100V80"/>
+                <circle class="switch-contact-dot" cx="130" cy="80" r="6"/>
+                <circle class="switch-contact-dot" cx="170" cy="80" r="6"/>
+                <path class="switch-symbol is-closed" d="M130 80L170 80"/>
+                <text x="150" y="60" text-anchor="middle">S</text>
+                <circle class="meter-symbol" cx="220" cy="80" r="28"/>
+                <text x="220" y="89" text-anchor="middle">A</text>
+                <text class="meter-polarity-label" x="184" y="74">+</text>
+                <text class="meter-polarity-label" x="250" y="74">−</text>
+                <text id="measureAmmeterSvg" x="220" y="38" text-anchor="middle">0.24 A</text>
+                <circle class="junction-dot" cx="365" cy="80" r="6"/>
+                <rect class="resistor-symbol" x="365" y="62" width="120" height="36" rx="4"/>
+                <text x="425" y="87" text-anchor="middle">Rₓ</text>
+                <circle class="junction-dot" cx="485" cy="80" r="6"/>
+                <path class="wire" d="M365 80V170H397M453 170H485V80"/>
+                <circle class="meter-symbol" cx="425" cy="170" r="28"/>
+                <text x="425" y="179" text-anchor="middle">V</text>
+                <text class="meter-polarity-label" x="388" y="164">+</text>
+                <text class="meter-polarity-label" x="455" y="164">−</text>
+                <text id="measureVoltmeterSvg" x="425" y="212" text-anchor="middle">3.0 V</text>
+                <rect class="rheostat-symbol" x="335" y="232" width="130" height="36" rx="4"/>
+                <path class="wire accent" d="M380 216L420 238"/>
+                <text x="400" y="292" text-anchor="middle">滑动变阻器</text>
+                <g class="battery-symbol">
+                  <line x1="140" y1="230" x2="140" y2="270"/>
+                  <line x1="170" y1="238" x2="170" y2="262"/>
+                  <text x="132" y="222">+</text>
+                  <text x="166" y="222">−</text>
+                </g>
+                <text x="155" y="294" text-anchor="middle">低压电源</text>
+              </svg>
+            </div>
+            <label class="slider-label" for="measureVoltageSlider">本次电压 <output id="measureVoltageOutput">3.0 V</output></label><input id="measureVoltageSlider" type="range" min="1.2" max="6" value="3" step="0.6" /><div class="metric-result split"><span>电流表 <strong id="measureCurrentOutput">0.24 A</strong></span><span>本次 R <strong id="measureResistanceOutput">12.50 Ω</strong></span></div><button type="button" class="primary-action" id="recordMeasurementButton">记录本组</button><table class="record-table"><thead><tr><th>次数</th><th>U/V</th><th>I/A</th><th>R/Ω</th></tr></thead><tbody id="measurementRows"><tr><td colspan="4">尚未记录</td></tr></tbody></table><p class="feedback" id="measurementFeedback">调节电压后记录，比较三次计算结果。</p></div></div>
+      </section>
+
+      <section class="learning-band alt" id="series-parallel-resistance"><div class="section-head compact"><p class="eyebrow">第 4 节</p><h2>欧姆定律在串、并联电路中的应用</h2><p>串联等效电阻大于任一分电阻；并联等效电阻小于任一支路电阻。</p></div>
+        <div class="two-column grade-nine-learning-grid"><div class="interactive-panel g9-sim" id="equivalentResistanceLab"><div class="panel-topline"><h3>等效电阻与总电流</h3><span class="tag">电源 6 V</span></div><div class="g9-stage circuit-diagram-stage"><span class="g9-stage-label" id="equivalentModeLabel">串联电路</span>
+          <svg class="circuit-svg" viewBox="0 0 620 330" role="img" aria-label="两个电阻的串联或并联电路">
+            <g id="equivalentSeriesGroup">
+              <path class="wire" d="M120 95H220M300 95H380M460 95H500V230H330M300 230H120V95"/>
+              <rect class="resistor-symbol" x="220" y="77" width="80" height="36" rx="4"/>
+              <rect class="resistor-symbol" x="380" y="77" width="80" height="36" rx="4"/>
+              <text id="seriesR1Label" x="260" y="102" text-anchor="middle">10 Ω</text>
+              <text id="seriesR2Label" x="420" y="102" text-anchor="middle">20 Ω</text>
+            </g>
+            <g id="equivalentParallelGroup" hidden>
+              <path class="wire" d="M120 95V230H300M330 230H500V95M120 95H250M350 95H500M120 175H250M350 175H500"/>
+              <circle class="junction-dot" cx="120" cy="95" r="6"/>
+              <circle class="junction-dot" cx="120" cy="175" r="6"/>
+              <circle class="junction-dot" cx="500" cy="95" r="6"/>
+              <circle class="junction-dot" cx="500" cy="175" r="6"/>
+              <rect class="resistor-symbol" x="250" y="77" width="100" height="36" rx="4"/>
+              <rect class="resistor-symbol" x="250" y="157" width="100" height="36" rx="4"/>
+              <text id="parallelR1Label" x="300" y="102" text-anchor="middle">10 Ω</text>
+              <text id="parallelR2Label" x="300" y="182" text-anchor="middle">20 Ω</text>
+              <g class="circuit-value-label">
+                <rect x="365" y="58" width="120" height="30" rx="6"/>
+                <text id="parallelI1Label" x="425" y="79" text-anchor="middle">I₁=0.60 A</text>
+              </g>
+              <g class="circuit-value-label">
+                <rect x="365" y="138" width="120" height="30" rx="6"/>
+                <text id="parallelI2Label" x="425" y="159" text-anchor="middle">I₂=0.30 A</text>
+              </g>
+            </g>
+            <g class="battery-symbol">
+              <line x1="300" y1="210" x2="300" y2="250"/>
+              <line x1="330" y1="218" x2="330" y2="242"/>
+              <text x="288" y="208">+</text>
+              <text x="328" y="208">−</text>
+            </g>
+            <text x="315" y="274" text-anchor="middle">6 V</text>
+            <text id="equivalentSvgResult" x="310" y="310" text-anchor="middle">R等效=30.00 Ω，I总=0.20 A</text>
+          </svg>
+        </div><div class="choice-row"><button type="button" class="is-active" data-equivalent-mode="series">串联</button><button type="button" data-equivalent-mode="parallel">并联</button></div><label class="slider-label" for="equivalentR1Slider">R₁ <output id="equivalentR1Output">10 Ω</output></label><input id="equivalentR1Slider" type="range" min="5" max="40" value="10" step="5" /><label class="slider-label" for="equivalentR2Slider">R₂ <output id="equivalentR2Output">20 Ω</output></label><input id="equivalentR2Slider" type="range" min="5" max="40" value="20" step="5" /><div class="metric-result split"><span>等效电阻 <strong id="equivalentResistanceOutput">30.00 Ω</strong></span><span>总电流 <strong id="equivalentCurrentOutput">0.20 A</strong></span></div><p class="feedback" id="equivalentFeedback"></p></div>
+          <div class="knowledge-panel"><h3>从基本规律推导</h3><p class="formula-callout"><strong>R串=R₁+R₂</strong><span>相当于导体长度增加。</span></p><p class="formula-callout"><strong>1/R并=1/R₁+1/R₂</strong><span>相当于导体横截面积增大。</span></p></div></div>
+      </section>
+
+      <section class="check-band" id="ohms-law-check"><div class="section-head"><p class="eyebrow">第十七章分层检查</p><h2>会从实验规律走向电路计算吗？</h2><p>注意同一导体、同一状态和控制变量。</p></div><form class="quiz" id="grade9ExtendedQuiz">
+        <fieldset class="quiz-card"><legend>1. 电阻一定时，导体中的电流与两端电压有什么关系？</legend><label><input type="radio" name="o1" value="a" /> 成正比</label><label><input type="radio" name="o1" value="b" /> 成反比</label><label><input type="radio" name="o1" value="c" /> 无关</label></fieldset>
+        <fieldset class="quiz-card"><legend>2. 6 V 电压加在 20 Ω 电阻两端，电流是多少？</legend><label class="quiz-text-row">I=<input class="quiz-text-input" name="o2" inputmode="decimal" /><span>A</span></label></fieldset>
+        <fieldset class="quiz-card"><legend>3. 关于定值电阻 R=U/I，下列说法正确的是？</legend><label><input type="radio" name="o3" value="a" /> 温度不变时，阻值不随 U、I 改变</label><label><input type="radio" name="o3" value="b" /> U 越大，R 越大</label><label><input type="radio" name="o3" value="c" /> I 越小，R 越小</label></fieldset>
+        <fieldset class="quiz-card"><legend>4. 伏安法测电阻时，电压表和电流表分别怎样接？</legend><label><input type="radio" name="o4" value="a" /> 电压表并联，电流表串联</label><label><input type="radio" name="o4" value="b" /> 两表都串联</label><label><input type="radio" name="o4" value="c" /> 两表都并联</label></fieldset>
+        <fieldset class="quiz-card"><legend>5. 探究 I 与 R 的关系，应保持哪些量不变或合理控制？（多选）</legend><label><input type="checkbox" name="o5" value="voltage" /> 电阻两端电压</label><label><input type="checkbox" name="o5" value="circuit" /> 除被换电阻外的实验条件</label><label><input type="checkbox" name="o5" value="resistance" /> 被研究电阻始终不变</label></fieldset>
+        <fieldset class="quiz-card"><legend>6. R₁=10 Ω、R₂=20 Ω 串联，等效电阻是多少？</legend><label class="quiz-text-row">R=<input class="quiz-text-input" name="o6" inputmode="decimal" /><span>Ω</span></label></fieldset>
+        <fieldset class="quiz-card"><legend>7. 两个电阻并联后的等效电阻与较小电阻相比怎样？</legend><label><input type="radio" name="o7" value="a" /> 更小</label><label><input type="radio" name="o7" value="b" /> 相等</label><label><input type="radio" name="o7" value="c" /> 更大</label></fieldset>
+        <fieldset class="quiz-card"><legend>8. 10 Ω 与 15 Ω 并联接在 6 V 电源上，干路电流是多少？</legend><label class="quiz-text-row">I=<input class="quiz-text-input" name="o8" inputmode="decimal" /><span>A</span></label></fieldset>
+        <fieldset class="quiz-card"><legend>9. 关于欧姆定律 I=U/R 的适用条件，下列说法正确的是？</legend><label><input type="radio" name="o9" value="a" /> 研究同一导体且其状态不变时，电流与两端电压成正比</label><label><input type="radio" name="o9" value="b" /> 对任何元件，电阻都不会随温度改变</label><label><input type="radio" name="o9" value="c" /> 电压为零时，导体的电阻也一定为零</label></fieldset>
+        <fieldset class="quiz-card"><legend>10. 10 Ω 和 20 Ω 两个电阻串联接在 6 V 电源上，电路中的电流是多少？</legend><label class="quiz-text-row">I=<input class="quiz-text-input" name="o10" inputmode="decimal" /><span>A</span></label></fieldset>
+        <fieldset class="quiz-card"><legend>11. 探究电流与电阻的关系时，每次更换电阻后应调节滑动变阻器，使哪一物理量保持不变？</legend><label><input type="radio" name="o11" value="a" /> 被测电阻两端电压</label><label><input type="radio" name="o11" value="b" /> 被测电阻的阻值</label><label><input type="radio" name="o11" value="c" /> 电源内部结构</label></fieldset>
+        <fieldset class="quiz-card"><legend>12. 12 Ω 和 6 Ω 两个电阻并联接在 6 V 电源上，干路电流是多少？</legend><label class="quiz-text-row">I=<input class="quiz-text-input" name="o12" inputmode="decimal" /><span>A</span></label></fieldset>
+        <div class="layered-quiz-summary" id="layeredQuizSummary" aria-live="polite"></div></form></section>
+    </main>
+    <footer class="footer"><p>第十七章 · 欧姆定律</p></footer><script src="../scripts/common.js?v=24"></script><script src="../scripts/quiz.js?v=13"></script><script src="../scripts/chapter-grade9-extended.js?v=5"></script>
+  </body>
+</html>

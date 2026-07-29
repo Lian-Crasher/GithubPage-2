@@ -10,6 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const chapterDir = path.join(root, "chapters");
 const htmlFiles = [
   path.join(root, "index.html"),
+  path.join(root, "grade9.html"),
   ...fs.readdirSync(chapterDir)
     .filter((name) => name.endsWith(".html"))
     .map((name) => path.join(chapterDir, name)),
@@ -34,6 +35,34 @@ const quizPageNames = {
   chapter12: "chapter12-simple-machines.html",
   final: "final-check.html",
   final2: "final-check-volume2.html",
+  chapter13: "chapter13-internal-energy.html",
+  chapter14: "chapter14-energy-use.html",
+  chapter15: "chapter15-circuits.html",
+  chapter16: "chapter16-voltage-resistance.html",
+  chapter17: "chapter17-ohms-law.html",
+  chapter18: "chapter18-electric-power.html",
+  chapter19: "chapter19-home-electricity.html",
+  chapter20: "chapter20-electromagnetism.html",
+  chapter21: "chapter21-em-waves.html",
+  chapter22: "chapter22-sustainable-energy.html",
+  g9moduleA: "grade9-module-checks.html",
+  g9moduleB: "grade9-module-checks.html",
+  g9moduleC: "grade9-module-checks.html",
+  g9moduleD: "grade9-module-checks.html",
+  final9: "final-check-grade9.html",
+};
+
+const quizFormSelectors = {
+  chapter13: "#grade9Quiz",
+  chapter14: "#grade9ExtendedQuiz",
+  chapter15: "#grade9Quiz",
+  chapter16: "#grade9ExtendedQuiz",
+  chapter17: "#grade9ExtendedQuiz",
+  chapter18: "#grade9ExtendedQuiz",
+  chapter19: "#grade9FinalQuiz",
+  chapter20: "#grade9FinalQuiz",
+  chapter21: "#grade9FinalQuiz",
+  chapter22: "#grade9FinalQuiz",
 };
 
 function relative(file) {
@@ -88,7 +117,42 @@ function evaluateObject(source, marker) {
   const markerIndex = source.indexOf(marker);
   if (markerIndex < 0) throw new Error(`Marker not found: ${marker}`);
   const objectSource = extractBalanced(source, markerIndex);
-  return vm.runInNewContext(`(${objectSource})`, { createChapterLayers });
+  const finalReviewLink = (href) => ({ href, label: "回看本章互动" });
+  return vm.runInNewContext(`(${objectSource})`, { createChapterLayers, finalReviewLink });
+}
+
+function evaluateArray(source, marker) {
+  const markerIndex = source.indexOf(marker);
+  if (markerIndex < 0) throw new Error(`Marker not found: ${marker}`);
+  const start = source.indexOf("[", markerIndex);
+  let depth = 0;
+  let quote = "";
+  let escaped = false;
+  for (let index = start; index < source.length; index += 1) {
+    const character = source[index];
+    if (quote) {
+      if (escaped) {
+        escaped = false;
+      } else if (character === "\\") {
+        escaped = true;
+      } else if (character === quote) {
+        quote = "";
+      }
+      continue;
+    }
+    if (character === "\"" || character === "'" || character === "`") {
+      quote = character;
+      continue;
+    }
+    if (character === "[") depth += 1;
+    if (character === "]") {
+      depth -= 1;
+      if (depth === 0) {
+        return vm.runInNewContext(`(${source.slice(start, index + 1)})`);
+      }
+    }
+  }
+  throw new Error(`Array end not found: ${marker}`);
 }
 
 function getFormKeys(html, selector) {
@@ -174,12 +238,24 @@ configs.push(...Object.values(evaluateObject(volume2Source, "const volume2QuizCo
   const source = fs.readFileSync(path.join(root, "scripts", name), "utf8");
   configs.push(evaluateObject(source, "setupQuiz("));
 });
+[
+  ["chapter-grade9.js", "const grade9QuizConfigs ="],
+  ["chapter-grade9-extended.js", "const extendedQuizConfigs ="],
+  ["chapter-grade9-final.js", "const finalQuizConfigs ="],
+].forEach(([name, marker]) => {
+  const source = fs.readFileSync(path.join(root, "scripts", name), "utf8");
+  configs.push(...Object.values(evaluateObject(source, marker)));
+});
+const grade9AssessmentSource = fs.readFileSync(path.join(root, "scripts", "grade9-assessments.js"), "utf8");
+configs.push(...evaluateArray(grade9AssessmentSource, "const grade9AssessmentConfigs ="));
 
 configs.forEach((config) => {
   const answerKeys = Object.keys(config.answers || {});
   const pageName = quizPageNames[config.quizId];
   const page = pageName ? path.join(chapterDir, pageName) : null;
-  const formSelector = config.formSelector || (/^chapter(?:[7-9]|1[0-2])$/.test(config.quizId) ? "#volume2Quiz" : "");
+  const formSelector = config.formSelector
+    || quizFormSelectors[config.quizId]
+    || (/^chapter(?:[7-9]|1[0-2])$/.test(config.quizId) ? "#volume2Quiz" : "");
   report(Boolean(page && formSelector), `${config.quizId} form ${formSelector || "(missing selector)"} was not found`);
   if (!page) return;
   const formKeys = getFormKeys(fs.readFileSync(page, "utf8"), formSelector);

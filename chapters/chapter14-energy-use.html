@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="九年级物理第十四章内能的利用：能量守恒、四冲程汽油机、热机效率和简易热机模型。" />
+    <title>第十四章 内能的利用</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles/main.css?v=62" />
+  </head>
+  <body data-page="energy-use">
+    <header class="topbar"><a class="brand" href="../grade9.html#top"><span class="brand-mark">v</span><span>物理预习站</span></a><nav class="chapter-nav" aria-label="九年级章节导航"></nav></header>
+    <main>
+      <section class="chapter-showcase grade-nine-showcase">
+        <img src="../assets/chapter14-energy-engine-hero.webp" alt="透明教学热机模型展示气缸、活塞和飞轮" width="1672" height="941" decoding="async" fetchpriority="high" />
+        <div class="showcase-copy"><p class="eyebrow">九年级全一册 · 第十四章</p><h1>内能怎样驱动机器？</h1><p>沿着“能量从哪里来、转化成什么、能有多少真正做了有用功”逐步认识热机。</p></div>
+      </section>
+
+      <section class="learning-band" id="energy-conservation">
+        <div class="section-head compact"><p class="eyebrow">第 1 节</p><h2>能量的转化与守恒</h2><p>能量既不会凭空消灭，也不会凭空产生；它只会从一种形式转化为另一种形式，或从一个物体转移到另一个物体。</p></div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="knowledge-panel"><h3>先画清能量路径</h3><dl class="concept-compare"><div><dt>输入</dt><dd>装置获得的能量。</dd></div><div><dt>有效输出</dt><dd>实现目标的那部分能量。</dd></div><div><dt>散失</dt><dd>转化到环境中的内能、声能等，仍然存在。</dd></div></dl><p class="formula-callout"><strong>E输入 = E有效 + E散失</strong><span>能量守恒不等于每种能量的数量都不变。</span></p></div>
+          <div class="interactive-panel g9-sim" id="energyFlowLab"><div class="panel-topline"><h3>追踪装置中的能量</h3><span class="tag">守恒模型</span></div>
+            <div class="g9-stage energy-flow-stage"><span class="g9-stage-label">输入总量固定为 100 J</span><div class="energy-device"><span id="energyInputName">化学能</span><strong>100 J</strong></div><span class="energy-arrow">→</span><div class="energy-device"><span id="energyDeviceName">手电筒</span><strong id="energyOutputName">光能 + 内能</strong></div></div>
+            <div class="choice-row" role="group" aria-label="选择装置"><button type="button" class="is-active" data-energy-case="flashlight">手电筒</button><button type="button" data-energy-case="kettle">电热水壶</button><button type="button" data-energy-case="motor">电动机</button></div>
+            <label class="slider-label" for="energyUsefulSlider">有效输出比例 <output id="energyUsefulOutput">35%</output></label><input id="energyUsefulSlider" type="range" min="10" max="90" value="35" step="5" />
+            <div class="energy-balance"><div><i id="energyInputBar"></i><span>输入 100 J</span></div><div><i id="energyUsefulBar"></i><span id="energyUsefulText">有效 35 J</span></div><div><i id="energyLossBar"></i><span id="energyLossText">散失 65 J</span></div></div>
+            <p class="feedback" id="energyFlowFeedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="learning-band alt" id="heat-engine">
+        <div class="section-head compact"><p class="eyebrow">第 2 节</p><h2>热机：把内能转化为机械能</h2><p>四冲程汽油机的一个工作循环包括吸气、压缩、做功和排气；曲轴和飞轮转两周，活塞往复两次，对外做功一次。</p></div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="interactive-panel g9-sim" id="engineLab"><div class="panel-topline"><h3>四冲程逐帧观察</h3><span class="tag">结构示意</span></div>
+            <div class="g9-stage engine-stage"><span class="g9-stage-label" id="strokeLabel">吸气冲程</span>
+              <svg class="engine-svg" viewBox="12 0 548 310" role="img" aria-labelledby="engineSvgTitle engineSvgDesc"><title id="engineSvgTitle">四冲程汽油机结构示意</title><desc id="engineSvgDesc">气门、火花塞、活塞、连杆和飞轮随所选冲程改变状态。</desc>
+                <defs><marker id="engineArrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1L9 5L0 9Z" fill="#168a80"/></marker></defs>
+                <path class="engine-frame" d="M80 52H330V250H80Z"/><path class="engine-port" d="M80 70H28M330 70H382"/>
+                <g id="intakeValve"><path class="engine-valve" d="M125 34V72M108 72H142"/><text x="125" y="24" text-anchor="middle">进气门</text></g>
+                <g id="exhaustValve"><path class="engine-valve" d="M285 34V72M268 72H302"/><text x="285" y="24" text-anchor="middle">排气门</text></g>
+                <g id="sparkPlug"><path class="spark-plug" d="M205 28V68M194 28H216"/><path id="sparkFlash" class="spark-flash" d="M205 70l-10 10 12 2-9 12 20-15-12-2 8-7"/><text x="205" y="18" text-anchor="middle">火花塞</text></g>
+                <rect id="engineGas" class="engine-gas-svg" x="94" y="78" width="222" height="92" rx="4"/>
+                <rect id="enginePiston" class="engine-piston-svg" x="92" y="170" width="226" height="22" rx="3"/>
+                <line id="engineRod" class="engine-rod" x1="205" y1="192" x2="456" y2="216"/>
+                <circle class="engine-flywheel" cx="470" cy="190" r="72"/><circle class="engine-hub" cx="470" cy="190" r="9"/><circle id="engineCrankPin" class="engine-crank-pin" cx="456" cy="216" r="8"/><line id="engineCrankArm" class="engine-crank-arm" x1="470" y1="190" x2="456" y2="216"/><text x="470" y="294" text-anchor="middle">曲轴与飞轮</text>
+                <path id="intakeFlow" class="engine-flow" d="M22 70H72" marker-end="url(#engineArrow)"/><path id="exhaustFlow" class="engine-flow" d="M338 70H382" marker-end="url(#engineArrow)"/>
+                <text id="cycleAngleLabel" x="470" y="92" text-anchor="middle">循环 0°</text>
+              </svg>
+            </div>
+            <div class="choice-row" role="group" aria-label="选择冲程"><button type="button" class="is-active" data-stroke="0">吸气</button><button type="button" data-stroke="1">压缩</button><button type="button" data-stroke="2">做功</button><button type="button" data-stroke="3">排气</button></div>
+            <div class="metric-result split"><span>气门状态 <strong id="valveState">进气门开</strong></span><span>能量变化 <strong id="strokeEnergy">混合物进入</strong></span></div><p class="feedback" id="engineFeedback"></p>
+          </div>
+          <div class="knowledge-panel"><h3>判断冲程的三条线索</h3><dl class="concept-compare"><div><dt>气门</dt><dd>吸气时进气门开，排气时排气门开，压缩和做功时都关闭。</dd></div><div><dt>活塞</dt><dd>向下是吸气或做功；向上是压缩或排气。</dd></div><div><dt>火花</dt><dd>压缩冲程末火花塞点火，随后进入做功冲程。</dd></div></dl></div>
+        </div>
+      </section>
+
+      <section class="learning-band" id="engine-efficiency">
+        <div class="section-head compact"><p class="eyebrow">第 3 节</p><h2>热机的效率</h2><p>热机用来做有用功的能量与燃料完全燃烧放出能量之比叫热机效率，任何实际热机的效率都小于 100%。</p></div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="knowledge-panel"><h3>热值与效率不要混淆</h3><p class="formula-callout"><strong>Q放 = mq</strong><span>q 是燃料的热值，只与燃料种类有关。</span></p><p class="formula-callout"><strong>η = W有用 / Q放</strong><span>提高效率是减少损失，不是违反能量守恒。</span></p></div>
+          <div class="interactive-panel g9-sim" id="efficiencyLab"><div class="panel-topline"><h3>燃料能量账本</h3><span class="tag">汽油 q=4.6×10⁷ J/kg</span></div>
+            <label class="slider-label" for="fuelMassSlider">汽油质量 <output id="fuelMassOutput">0.10 kg</output></label><input id="fuelMassSlider" type="range" min="0.02" max="0.20" value="0.10" step="0.01" />
+            <label class="slider-label" for="efficiencySlider">热机效率 <output id="efficiencyOutput">35%</output></label><input id="efficiencySlider" type="range" min="15" max="50" value="35" step="1" />
+            <div class="metric-result split"><span>完全燃烧放热 <strong id="fuelHeatOutput">4.60 MJ</strong></span><span>有用功 <strong id="usefulWorkOutput">1.61 MJ</strong></span></div><div class="metric-result"><span>散失到环境等</span><strong id="lostEnergyOutput">2.99 MJ</strong></div><p class="feedback">三项数值始终满足 Q放=W有用+E散失。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="learning-band alt" id="engine-model">
+        <div class="section-head compact"><p class="eyebrow">第 4 节 · 跨学科实践</p><h2>制作简易热机模型</h2><p>教材示例让水受热产生蒸汽，蒸汽经喷口推动叶轮，把内能转化为机械能。实际制作必须在教师指导下防范火源、高温蒸汽和密闭容器风险。</p></div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="interactive-panel g9-sim" id="engineModelLab"><div class="panel-topline"><h3>先用模型验证设计</h3><span class="tag">安全优先</span></div>
+            <div class="g9-stage steam-model-stage"><span class="g9-stage-label">网页以低压电热器模拟加热过程</span><svg class="steam-engine-svg" viewBox="0 0 620 310" role="img" aria-label="水受热产生蒸汽并推动叶轮的简易汽轮机模型"><defs><marker id="steamArrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1L9 5L0 9Z" fill="#69b9cf"/></marker></defs><path class="steam-can" d="M70 105H250V260H70Z"/><path class="water-fill" d="M82 190H238V248H82Z"/><path class="heater-coil" d="M82 278q15-24 30 0t30 0t30 0t30 0t30 0"/><path class="steam-pipe" d="M250 125H390V155"/><g id="steamJets"><path class="steam-jet" d="M390 155q32-25 64-2" marker-end="url(#steamArrow)"/><path class="steam-jet" d="M390 167q32-18 62-2" marker-end="url(#steamArrow)"/><path class="steam-jet" d="M390 179q30-12 58 0" marker-end="url(#steamArrow)"/></g><g id="turbineRotor"><circle class="turbine-ring" cx="500" cy="170" r="64"/><path class="turbine-blades" d="M500 106V234M436 170H564M455 125L545 215M545 125L455 215"/></g><circle class="engine-hub" cx="500" cy="170" r="10"/><text x="160" y="92" text-anchor="middle">水与蒸汽</text><text x="500" y="260" text-anchor="middle">叶轮</text><text x="160" y="302" text-anchor="middle">安全电热示意</text></svg></div>
+            <label class="slider-label" for="steamPowerSlider">加热功率（相对值） <output id="steamPowerOutput">60%</output></label><input id="steamPowerSlider" type="range" min="0" max="100" value="60" step="10" />
+            <div class="metric-result split"><span>蒸汽流量 <strong id="steamFlowOutput">中等</strong></span><span>叶轮转速 <strong id="turbineSpeedOutput">中等</strong></span></div><p class="feedback" id="modelFeedback"></p>
+          </div>
+          <div class="knowledge-panel"><h3>评价模型，不只看“会不会动”</h3><dl class="concept-compare"><div><dt>科学性</dt><dd>水吸热汽化，蒸汽推动叶轮，体现内能向机械能转化。</dd></div><div><dt>可重复</dt><dd>相同条件下现象能够再次出现。</dd></div><div><dt>安全性</dt><dd>不密闭强加热；高温蒸汽和火源必须由教师统一管理。</dd></div></dl></div>
+        </div>
+      </section>
+
+      <section class="check-band" id="energy-use-check"><div class="section-head"><p class="eyebrow">第十四章分层检查</p><h2>能完整追踪能量吗？</h2><p>从概念判断走到热值、效率和热机冲程。</p></div>
+        <form class="quiz" id="grade9ExtendedQuiz">
+          <fieldset class="quiz-card"><legend>1. 关于能量守恒，下列说法正确的是？</legend><label><input type="radio" name="e1" value="a" /> 能量可以转化或转移，但总量不变</label><label><input type="radio" name="e1" value="b" /> 能量使用后会消失</label><label><input type="radio" name="e1" value="c" /> 每种形式的能量都保持不变</label></fieldset>
+          <fieldset class="quiz-card"><legend>2. 汽油机把燃料燃烧获得的内能主要转化为什么？</legend><label><input type="radio" name="e2" value="a" /> 机械能</label><label><input type="radio" name="e2" value="b" /> 化学能</label><label><input type="radio" name="e2" value="c" /> 核能</label></fieldset>
+          <fieldset class="quiz-card"><legend>3. 四冲程汽油机中，哪个冲程对外做功？</legend><label><input type="radio" name="e3" value="a" /> 做功冲程</label><label><input type="radio" name="e3" value="b" /> 压缩冲程</label><label><input type="radio" name="e3" value="c" /> 排气冲程</label></fieldset>
+          <fieldset class="quiz-card"><legend>4. 0.20 kg 汽油完全燃烧，q=4.6×10⁷ J/kg，放热多少？</legend><label class="quiz-text-row">Q=<input class="quiz-text-input" name="e4" inputmode="decimal" /><span>J</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>5. 某热机从燃料获得 5.0 MJ 能量，对外做有用功 1.5 MJ，效率是多少？</legend><label class="quiz-text-row">η=<input class="quiz-text-input" name="e5" inputmode="decimal" /><span>%</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>6. 压缩冲程末，两个气门和活塞运动情况正确的是？</legend><label><input type="radio" name="e6" value="a" /> 两气门关闭，活塞向上</label><label><input type="radio" name="e6" value="b" /> 进气门开，活塞向下</label><label><input type="radio" name="e6" value="c" /> 排气门开，活塞向上</label></fieldset>
+          <fieldset class="quiz-card"><legend>7. 评价简易热机模型应关注哪些方面？（多选）</legend><label><input type="checkbox" name="e7" value="science" /> 能体现能量转化</label><label><input type="checkbox" name="e7" value="repeat" /> 现象可重复</label><label><input type="checkbox" name="e7" value="safe" /> 热源和结构安全</label><label><input type="checkbox" name="e7" value="flame" /> 火焰越大越好</label></fieldset>
+          <fieldset class="quiz-card"><legend>8. 热机效率从 30% 提高到 40%，完成相同有用功时，燃料消耗如何变化？</legend><label><input type="radio" name="e8" value="a" /> 减少</label><label><input type="radio" name="e8" value="b" /> 增加</label><label><input type="radio" name="e8" value="c" /> 不变</label></fieldset>
+          <fieldset class="quiz-card"><legend>9. 某燃料的热值为 3.0×10⁷ J/kg，它表示什么？</legend><label><input type="radio" name="e9" value="a" /> 1 kg 这种燃料完全燃烧放出 3.0×10⁷ J 热量</label><label><input type="radio" name="e9" value="b" /> 任何质量的燃料燃烧都放出 3.0×10⁷ J 热量</label><label><input type="radio" name="e9" value="c" /> 这种燃料一定含有 3.0×10⁷ J 内能</label></fieldset>
+          <fieldset class="quiz-card"><legend>10. 某热机吸收 8.0×10⁷ J 的能量，效率为 25%，它对外做的有用功是多少？</legend><label class="quiz-text-row">W有用=<input class="quiz-text-input" name="e10" inputmode="decimal" /><span>J</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>11. 比较两种燃料的热值时，为使实验结果有可比性，应记录或控制哪些量？（多选）</legend><label><input type="checkbox" name="e11" value="mass" /> 完全燃烧的燃料质量</label><label><input type="checkbox" name="e11" value="water" /> 被加热水的质量和初温</label><label><input type="checkbox" name="e11" value="heat" /> 水的温度变化</label><label><input type="checkbox" name="e11" value="color" /> 燃料容器的颜色</label></fieldset>
+          <fieldset class="quiz-card"><legend>12. 一辆汽车完成一次行程需要 6.9×10⁷ J 有用功，发动机效率为 30%，汽油热值为 4.6×10⁷ J/kg。忽略其他能量来源，至少需要多少千克汽油？</legend><label class="quiz-text-row">m=<input class="quiz-text-input" name="e12" inputmode="decimal" /><span>kg</span></label></fieldset>
+          <div class="layered-quiz-summary" id="layeredQuizSummary" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+    <footer class="footer"><p>第十四章 · 内能的利用</p></footer>
+    <script src="../scripts/common.js?v=24"></script><script src="../scripts/quiz.js?v=13"></script><script src="../scripts/chapter-grade9-extended.js?v=5"></script>
+  </body>
+</html>

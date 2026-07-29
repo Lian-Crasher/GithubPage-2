@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="九年级物理第十三章内能预习：热量、比热容、分子动理论和改变内能的两种方式。" />
+    <title>第十三章 内能</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles/main.css?v=62" />
+  </head>
+  <body data-page="internal-energy">
+    <header class="topbar">
+      <a class="brand" href="../grade9.html#top" aria-label="回到九年级学习地图"><span class="brand-mark">v</span><span>物理预习站</span></a>
+      <nav class="chapter-nav" aria-label="九年级章节导航"></nav>
+    </header>
+
+    <main>
+      <section class="chapter-showcase grade-nine-showcase" id="chapter-internal-energy" aria-labelledby="internal-energy-title">
+        <img src="../assets/chapter13-internal-energy-hero.webp" alt="相同加热条件下，水和食用油分别接受温度探头测量的实验场景" width="1672" height="941" decoding="async" fetchpriority="high" />
+        <div class="showcase-copy">
+          <p class="eyebrow">九年级全一册 · 第十三章 · 内能</p>
+          <h1 id="internal-energy-title">温度变化背后，能量去了哪里？</h1>
+          <p>从水和油的升温差异认识比热容，再用分子运动解释扩散，最后分清热传递与做功怎样改变物体的内能。</p>
+        </div>
+      </section>
+
+      <section class="learning-band knowledge-bridge" id="thermal-bridge" aria-labelledby="thermal-bridge-title">
+        <div class="section-head compact">
+          <p class="eyebrow">知识桥梁</p>
+          <h2 id="thermal-bridge-title">从八年级的温度图像，走向九年级的能量计算</h2>
+          <p>温度表示冷热程度，热量表示热传递过程中转移的能量。物体“含有热量”不是准确说法。</p>
+        </div>
+        <div class="bridge-links">
+          <a href="chapter3-states.html#graph-lab"><span>八年级基础</span><strong>读温度—时间图像</strong><small>看横纵轴、变化趋势和状态</small></a>
+          <span class="bridge-arrow" aria-hidden="true">→</span>
+          <div><span>本章新知</span><strong>Q = cmΔt</strong><small>比较吸热多少与温度变化</small></div>
+        </div>
+      </section>
+
+      <section class="learning-band alt" id="specific-heat" aria-labelledby="specific-heat-title">
+        <div class="section-head compact">
+          <p class="eyebrow">第 1 节</p>
+          <h2 id="specific-heat-title">热量与比热容：同样吸热，升温未必相同</h2>
+          <p>比较不同物质的吸热能力，要控制质量和吸收热量相同，再比较温度变化。</p>
+        </div>
+        <div class="focus-guide" aria-labelledby="heat-focus-title">
+          <p class="focus-guide-title" id="heat-focus-title">本节抓手</p>
+          <dl class="focus-guide-list">
+            <div class="focus-guide-item" data-focus-type="term"><dt>核心概念</dt><dd><mark class="key-term">比热容</mark><span aria-hidden="true"> · </span><mark class="key-term">热量</mark></dd></div>
+            <div class="focus-guide-item" data-focus-type="rule"><dt>关键规律</dt><dd><strong class="key-rule">Q = cmΔt</strong></dd></div>
+            <div class="focus-guide-item" data-focus-type="caution"><dt>易错提醒</dt><dd><strong class="key-caution">热量只描述传递过程</strong></dd></div>
+          </dl>
+        </div>
+
+        <div class="two-column grade-nine-learning-grid">
+          <div class="knowledge-panel">
+            <h3>公式中的四个量</h3>
+            <dl class="concept-compare formula-compare">
+              <div><dt>Q</dt><dd>吸收或放出的热量，单位 J。</dd></div>
+              <div><dt>c</dt><dd>物质的比热容，单位 J/(kg·℃)。</dd></div>
+              <div><dt>m</dt><dd>物体质量，计算时使用 kg。</dd></div>
+              <div><dt>Δt</dt><dd>温度变化量，升温时为 t末 - t初。</dd></div>
+            </dl>
+            <p class="formula-callout"><strong>水的比热容较大</strong><span>同质量、吸收相同热量时，水的温度变化较小。</span></p>
+            <p class="note-callout">下方模型忽略容器吸热和散热，只用于比较变量关系；实验中的实际温度通常会略低。</p>
+          </div>
+
+          <div class="interactive-panel thermal-lab" id="specificHeatLab">
+            <div class="panel-topline"><h3>相同功率加热水和食用油</h3><span class="tag">理想模型</span></div>
+            <div class="thermal-chart-wrap">
+              <svg class="thermal-chart" viewBox="0 0 640 360" role="img" aria-labelledby="thermalChartTitle thermalChartDesc">
+                <title id="thermalChartTitle">水和食用油的温度随加热时间变化图</title>
+                <desc id="thermalChartDesc">相同质量、相同加热功率下，食用油温度升高得更快。</desc>
+                <line x1="74" y1="298" x2="590" y2="298" class="chart-axis" />
+                <line x1="74" y1="298" x2="74" y2="42" class="chart-axis" />
+                <g class="chart-grid">
+                  <line x1="74" y1="234" x2="590" y2="234" /><line x1="74" y1="170" x2="590" y2="170" /><line x1="74" y1="106" x2="590" y2="106" />
+                  <line x1="203" y1="42" x2="203" y2="298" /><line x1="332" y1="42" x2="332" y2="298" /><line x1="461" y1="42" x2="461" y2="298" />
+                </g>
+                <g class="chart-labels">
+                  <text x="64" y="304" text-anchor="end">20</text><text x="64" y="240" text-anchor="end">40</text><text x="64" y="176" text-anchor="end">60</text><text x="64" y="112" text-anchor="end">80</text><text x="64" y="48" text-anchor="end">100</text>
+                  <text x="74" y="326" text-anchor="middle">0</text><text x="203" y="326" text-anchor="middle">30</text><text x="332" y="326" text-anchor="middle">60</text><text x="461" y="326" text-anchor="middle">90</text><text x="590" y="326" text-anchor="middle">120</text>
+                  <text x="332" y="352" text-anchor="middle">加热时间 / s</text><text x="20" y="170" text-anchor="middle" transform="rotate(-90 20 170)">温度 / ℃</text>
+                </g>
+                <path id="waterCurve" class="thermal-curve water-curve" />
+                <path id="oilCurve" class="thermal-curve oil-curve" />
+                <line id="thermalTimeGuide" class="chart-guide" x1="332" y1="42" x2="332" y2="298" />
+                <circle id="waterMarker" r="7" class="water-marker" />
+                <circle id="oilMarker" r="7" class="oil-marker" />
+                <g class="thermal-legend"><circle cx="414" cy="62" r="6" class="water-marker" /><text x="428" y="68">水</text><circle cx="500" cy="62" r="6" class="oil-marker" /><text x="514" y="68">食用油</text></g>
+              </svg>
+            </div>
+            <p class="model-parameters">每杯加热功率 P=240 W；c水=4.2×10³ J/(kg·℃)，c油=2.0×10³ J/(kg·℃)。</p>
+            <label class="slider-label" for="thermalMassSlider">液体质量 m <output id="thermalMassOutput">0.20 kg</output></label>
+            <input id="thermalMassSlider" type="range" min="0.20" max="0.50" value="0.20" step="0.05" />
+            <label class="slider-label" for="thermalTimeSlider">加热时间 t <output id="thermalTimeOutput">60 s</output></label>
+            <input id="thermalTimeSlider" type="range" min="0" max="120" value="60" step="5" />
+            <div class="metric-result split"><span>水温 <strong id="waterTemperatureOutput">37.1 ℃</strong></span><span>油温 <strong id="oilTemperatureOutput">56.0 ℃</strong></span></div>
+            <div class="metric-result"><span>两杯各吸收的热量 Q=Pt</span><strong id="thermalHeatOutput">14.4 kJ</strong></div>
+            <p class="feedback" id="thermalFeedback" aria-live="polite">质量和吸热相同时，食用油的比热容较小，因此温度升高更多。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="learning-band" id="molecular-motion" aria-labelledby="molecular-motion-title">
+        <div class="section-head compact">
+          <p class="eyebrow">第 2 节</p>
+          <h2 id="molecular-motion-title">分子动理论：微观运动解释宏观现象</h2>
+          <p>物质由分子、原子构成；分子不停地做无规则运动，分子间同时存在引力和斥力。</p>
+        </div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="interactive-panel molecular-motion-lab" id="molecularMotionLab">
+            <div class="panel-topline"><h3>温度与分子热运动</h3><span class="tag">定性模型</span></div>
+            <div class="particle-field particle-temperature-field" id="temperatureParticleField" role="img" aria-label="温度为50摄氏度时，分子进行较快的无规则运动">
+              <span class="diffusion-side-label label-a" aria-hidden="true">气体 A</span>
+              <span class="diffusion-side-label label-b" aria-hidden="true">气体 B</span>
+              <i class="particle-a"></i><i class="particle-a"></i><i class="particle-a"></i><i class="particle-a"></i><i class="particle-a"></i><i class="particle-a"></i>
+              <i class="particle-b"></i><i class="particle-b"></i><i class="particle-b"></i><i class="particle-b"></i><i class="particle-b"></i><i class="particle-b"></i>
+            </div>
+            <label class="slider-label" for="molecularTemperatureSlider">温度 <output id="molecularTemperatureOutput">50 ℃</output></label>
+            <input id="molecularTemperatureSlider" type="range" min="10" max="90" value="50" step="10" />
+            <label class="slider-label" for="molecularTimeSlider">观察时间 <output id="molecularTimeOutput">4 s</output></label>
+            <input id="molecularTimeSlider" type="range" min="0" max="10" value="4" step="1" />
+            <div class="metric-result split">
+              <span>热运动程度 <strong id="molecularSpeedOutput">较快</strong></span>
+              <span>扩散速率 <strong id="diffusionSpeedOutput">较快</strong></span>
+            </div>
+            <div class="metric-result"><span>当前混合状态</span><strong id="diffusionMixOutput">部分混合</strong></div>
+            <p class="feedback" id="molecularMotionFeedback" aria-live="polite">升高温度，观察分子运动和扩散怎样同时加快。</p>
+          </div>
+          <div class="knowledge-panel molecular-evidence-panel">
+            <h3>从现象寻找证据</h3>
+            <dl class="concept-compare">
+              <div><dt>扩散</dt><dd>不同物质彼此进入对方，说明分子不停地做无规则运动。</dd></div>
+              <div><dt>温度</dt><dd>温度越高，分子热运动越剧烈，扩散通常越快。</dd></div>
+              <div><dt>分子力</dt><dd>分子间引力和斥力同时存在，并随距离改变。</dd></div>
+            </dl>
+            <p class="note-callout">动画只表示运动剧烈程度的变化，不表示真实分子大小、数量和运动轨迹。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="learning-band alt" id="change-internal-energy" aria-labelledby="change-internal-energy-title">
+        <div class="section-head compact">
+          <p class="eyebrow">第 3 节</p>
+          <h2 id="change-internal-energy-title">改变内能：热传递与做功效果可以相同</h2>
+          <p>内能是物体内部所有分子热运动的动能和分子势能的总和；一切物体都具有内能。</p>
+        </div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="interactive-panel internal-energy-lab" id="internalEnergyLab">
+            <div class="panel-topline"><h3>改变气体内能</h3><span class="tag">理想过程</span></div>
+            <div class="energy-process-stage" id="energyProcessStage" role="img" aria-label="向气体传递热量，气体内能增加">
+              <div class="energy-source" id="energySourceIcon" aria-hidden="true">热源</div>
+              <div class="energy-transfer-arrow" aria-hidden="true">→</div>
+              <div class="gas-cylinder">
+                <div class="gas-piston" id="gasPiston"></div>
+                <div class="gas-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="choice-row" role="group" aria-label="选择改变内能的过程">
+              <button type="button" class="is-active" aria-pressed="true" data-energy-mode="heating">热传递加热</button>
+              <button type="button" aria-pressed="false" data-energy-mode="compression">压缩做功</button>
+              <button type="button" aria-pressed="false" data-energy-mode="expansion">膨胀做功</button>
+            </div>
+            <label class="slider-label" for="energyChangeSlider">操作程度（定性） <output id="energyChangeOutput">中等</output></label>
+            <input id="energyChangeSlider" type="range" min="0" max="4" value="2" step="1" />
+            <div class="energy-meter-caption"><span>相对内能（定性示意）</span><small>竖线表示初始状态</small></div>
+            <div class="energy-meter" id="internalEnergyMeter" role="img" aria-label="气体相对内能高于初始状态">
+              <span id="internalEnergyBar"></span><i aria-hidden="true"></i>
+            </div>
+            <div class="metric-result split"><span>内能 <strong id="internalEnergyTrend">增加</strong></span><span>温度趋势 <strong id="temperatureTrend">升高</strong></span></div>
+            <p class="feedback" id="internalEnergyFeedback" aria-live="polite">发生热传递时，能量从高温物体转移给气体，气体内能增加。</p>
+          </div>
+          <div class="knowledge-panel">
+            <h3>辨认能量怎么变</h3>
+            <dl class="concept-compare">
+              <div><dt>热传递</dt><dd>能量从高温物体转移到低温物体，能量形式不变。</dd></div>
+              <div><dt>对物体做功</dt><dd>其他形式的能量转化为内能，如压缩空气、摩擦生热。</dd></div>
+              <div><dt>物体对外做功</dt><dd>内能可以转化为机械能；绝热膨胀时气体内能减小。</dd></div>
+            </dl>
+            <p class="note-callout">模型把热传递与做功分开讨论。实际过程可能同时存在两种能量交换。</p>
+          </div>
+        </div>
+        <div class="exam-grid">
+          <article class="exam-card"><span class="tag">看到白雾</span><h3>不是“冒出热气”</h3><p>气体膨胀对外做功、内能减小、温度降低，水蒸气液化形成小液滴。</p></article>
+          <article class="exam-card"><span class="tag">摩擦生热</span><h3>属于做功</h3><p>克服摩擦做功，机械能转化为物体的内能。</p></article>
+          <article class="exam-card"><span class="tag">温度相同</span><h3>内能不一定相同</h3><p>内能还与质量、状态和物质种类等有关。</p></article>
+        </div>
+      </section>
+
+      <section class="check-band" id="internal-energy-check" aria-labelledby="internal-energy-check-title">
+        <div class="section-head"><p class="eyebrow">第十三章分层检查</p><h2 id="internal-energy-check-title">能把温度、热量和内能分清吗？</h2><p>依次完成基础、应用、探究和挑战四层，每次只提交当前层。</p></div>
+        <form class="quiz" id="grade9Quiz">
+          <fieldset class="quiz-card"><legend>1. 关于温度、热量和内能，下列说法正确的是？</legend><label><input type="radio" name="i1" value="a" /> 一切物体都具有内能</label><label><input type="radio" name="i1" value="b" /> 温度高的物体一定含有更多热量</label><label><input type="radio" name="i1" value="c" /> 物体温度为 0 ℃ 时没有内能</label></fieldset>
+          <fieldset class="quiz-card"><legend>2. 下列主要通过做功改变物体内能的是？</legend><label><input type="radio" name="i2" value="a" /> 双手相互摩擦后变暖</label><label><input type="radio" name="i2" value="b" /> 用热水袋暖手</label><label><input type="radio" name="i2" value="c" /> 冰块放入饮料后熔化</label></fieldset>
+          <fieldset class="quiz-card"><legend>3. 水的比热容为 4.2×10³ J/(kg·℃)，它表示什么？</legend><label><input type="radio" name="i3" value="a" /> 1 kg 水温度升高 1 ℃ 吸收 4.2×10³ J 热量</label><label><input type="radio" name="i3" value="b" /> 任意质量的水升高任意温度都吸收 4.2×10³ J</label><label><input type="radio" name="i3" value="c" /> 1 kg 水含有 4.2×10³ J 热量</label></fieldset>
+
+          <fieldset class="quiz-card"><legend>4. 质量为 2 kg 的水从 20 ℃ 升高到 25 ℃，吸收多少热量？c水=4.2×10³ J/(kg·℃)。</legend><label class="quiz-text-row">Q = <input class="quiz-text-input" name="i4" inputmode="decimal" autocomplete="off" /><span>J</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>5. 质量相同的水和食用油吸收相同热量，已知 c水&gt;c油。哪种判断正确？</legend><label><input type="radio" name="i5" value="a" /> 食用油的温度变化更大</label><label><input type="radio" name="i5" value="b" /> 水的温度变化更大</label><label><input type="radio" name="i5" value="c" /> 两者温度变化一定相同</label></fieldset>
+          <fieldset class="quiz-card"><legend>6. 厚玻璃筒内的空气被活塞迅速压缩时，筒内棉花可能燃烧。能量如何转化？</legend><label><input type="radio" name="i6" value="a" /> 机械能转化为内能</label><label><input type="radio" name="i6" value="b" /> 内能转化为机械能</label><label><input type="radio" name="i6" value="c" /> 热量转化为质量</label></fieldset>
+
+          <fieldset class="quiz-card"><legend>7. 比较水和食用油的吸热能力时，哪些条件应合理控制？（多选）</legend><label><input type="checkbox" name="i7" value="mass" /> 两种液体质量相同</label><label><input type="checkbox" name="i7" value="heater" /> 使用相同加热装置并加热相同时间</label><label><input type="checkbox" name="i7" value="initial" /> 为减小散热差异，初温尽量相同</label><label><input type="checkbox" name="i7" value="volume" /> 只要求体积相同即可</label></fieldset>
+          <fieldset class="quiz-card"><legend>8. 排序：用相同加热器比较两种液体吸热能力，合理步骤是什么？</legend><div class="quiz-select-stack"><label>第 1 步<select data-order-group="i8"><option value="">请选择</option><option value="prepare">取质量和初温相同的两种液体</option><option value="heat">同时加热并按相同时间间隔记录温度</option><option value="compare">比较相同加热时间内的温度变化</option></select></label><label>第 2 步<select data-order-group="i8"><option value="">请选择</option><option value="prepare">取质量和初温相同的两种液体</option><option value="heat">同时加热并按相同时间间隔记录温度</option><option value="compare">比较相同加热时间内的温度变化</option></select></label><label>第 3 步<select data-order-group="i8"><option value="">请选择</option><option value="prepare">取质量和初温相同的两种液体</option><option value="heat">同时加热并按相同时间间隔记录温度</option><option value="compare">比较相同加热时间内的温度变化</option></select></label></div></fieldset>
+          <fieldset class="quiz-card"><legend>9. 两杯质量相同的液体用相同加热器加热，甲杯温度—时间图线比乙杯更陡。忽略散热，判断正确的是？</legend><label><input type="radio" name="i9" value="a" /> 甲液体的比热容较小</label><label><input type="radio" name="i9" value="b" /> 甲液体吸收热量更少</label><label><input type="radio" name="i9" value="c" /> 甲液体的质量更大</label></fieldset>
+
+          <fieldset class="quiz-card"><legend>10. 一个质量为 0.50 kg 的铝锅装有 2.0 kg 水，锅和水都从 20 ℃ 升高到 70 ℃。已知 c铝=0.88×10³ J/(kg·℃)、c水=4.2×10³ J/(kg·℃)，忽略散热。锅和水一共吸收多少焦热量？</legend><label class="quiz-text-row">Q总 = <input class="quiz-text-input" name="i10" inputmode="decimal" autocomplete="off" /><span>J</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>11. 将 0.50 kg、80 ℃ 的热水与 1.0 kg、20 ℃ 的冷水混合。忽略热损失，两者达到相同温度时，混合水的温度是多少？</legend><label class="quiz-text-row">t = <input class="quiz-text-input" name="i11" inputmode="decimal" autocomplete="off" /><span>℃</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>12. 电热水器把 10 kg 水从 20 ℃ 加热到 60 ℃，水吸收的热量占电热水器消耗电能的 84%。已知 c水=4.2×10³ J/(kg·℃)，电热水器消耗多少焦电能？</legend><label class="quiz-text-row">W = <input class="quiz-text-input" name="i12" inputmode="decimal" autocomplete="off" /><span>J</span></label></fieldset>
+          <button class="primary-action quiz-submit" type="submit">提交第十三章检查</button>
+          <div class="quiz-result" id="grade9QuizResult" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer"><p>九年级物理全一册预习 · 第十三章 内能</p></footer>
+    <script src="../scripts/common.js?v=24"></script>
+    <script src="../scripts/physics-units.js?v=1"></script>
+    <script src="../scripts/quiz.js?v=13"></script>
+    <script src="../scripts/chapter-grade9.js?v=7"></script>
+  </body>
+</html>

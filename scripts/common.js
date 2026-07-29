@@ -1,7 +1,28 @@
 const currentPage = document.body.dataset.page;
 const volumeTwoPages = new Set(["force", "motion-force", "pressure", "buoyancy", "work-energy", "simple-machines", "check-volume2"]);
-const currentVolume = currentPage === "home" ? "all" : volumeTwoPages.has(currentPage) ? "2" : "1";
-const rootPrefix = currentPage === "home" ? "" : "../";
+const gradeNinePages = new Set([
+  "grade9-home",
+  "internal-energy",
+  "energy-use",
+  "circuits",
+  "voltage-resistance",
+  "ohms-law",
+  "electric-power",
+  "home-electricity",
+  "electromagnetism",
+  "em-waves",
+  "sustainable-energy",
+  "grade9-modules",
+  "grade9-final",
+]);
+const currentVolume = currentPage === "home"
+  ? "all"
+  : gradeNinePages.has(currentPage)
+    ? "9"
+    : volumeTwoPages.has(currentPage)
+      ? "2"
+      : "1";
+const rootPrefix = ["home", "grade9-home"].includes(currentPage) ? "" : "../";
 const chapterNav = document.querySelector(".chapter-nav");
 let activeChapterLink = null;
 
@@ -31,6 +52,21 @@ const volumeNavigation = {
     { href: `${rootPrefix}chapters/chapter12-simple-machines.html`, nav: "simple-machines", label: "简单机械" },
     { href: `${rootPrefix}chapters/final-check-volume2.html`, nav: "check-volume2", label: "下册检查" },
   ],
+  9: [
+    { href: `${rootPrefix}grade9.html#grade9-map`, nav: "grade9-home", label: "九年级地图" },
+    { href: `${rootPrefix}chapters/chapter13-internal-energy.html`, nav: "internal-energy", label: "内能" },
+    { href: `${rootPrefix}chapters/chapter14-energy-use.html`, nav: "energy-use", label: "内能利用" },
+    { href: `${rootPrefix}chapters/chapter15-circuits.html`, nav: "circuits", label: "电流和电路" },
+    { href: `${rootPrefix}chapters/chapter16-voltage-resistance.html`, nav: "voltage-resistance", label: "电压电阻" },
+    { href: `${rootPrefix}chapters/chapter17-ohms-law.html`, nav: "ohms-law", label: "欧姆定律" },
+    { href: `${rootPrefix}chapters/chapter18-electric-power.html`, nav: "electric-power", label: "电功率" },
+    { href: `${rootPrefix}chapters/chapter19-home-electricity.html`, nav: "home-electricity", label: "生活用电" },
+    { href: `${rootPrefix}chapters/chapter20-electromagnetism.html`, nav: "electromagnetism", label: "电与磁" },
+    { href: `${rootPrefix}chapters/chapter21-em-waves.html`, nav: "em-waves", label: "电磁波" },
+    { href: `${rootPrefix}chapters/chapter22-sustainable-energy.html`, nav: "sustainable-energy", label: "能源发展" },
+    { href: `${rootPrefix}chapters/grade9-module-checks.html`, nav: "grade9-modules", label: "模块检测" },
+    { href: `${rootPrefix}chapters/final-check-grade9.html`, nav: "grade9-final", label: "综合检查" },
+  ],
 };
 
 function setupSiteNavigation() {
@@ -40,11 +76,19 @@ function setupSiteNavigation() {
   const semesterNav = document.createElement("nav");
   semesterNav.className = "semester-nav";
   semesterNav.setAttribute("aria-label", "分册导航");
-  [
-    { volume: "all", href: `${rootPrefix}index.html#top`, label: "全年" },
-    { volume: "1", href: `${rootPrefix}index.html#map`, label: "上册" },
-    { volume: "2", href: `${rootPrefix}index.html#volume2`, label: "下册" },
-  ].forEach((item) => {
+  const navigationScopes = currentVolume === "9"
+    ? [
+        { volume: "8", href: `${rootPrefix}index.html#top`, label: "八年级" },
+        { volume: "9", href: `${rootPrefix}grade9.html#top`, label: "九年级" },
+      ]
+    : [
+        { volume: "all", href: `${rootPrefix}index.html#top`, label: "八年级" },
+        { volume: "1", href: `${rootPrefix}index.html#map`, label: "上册" },
+        { volume: "2", href: `${rootPrefix}index.html#volume2`, label: "下册" },
+        { volume: "9", href: `${rootPrefix}grade9.html#top`, label: "九年级" },
+      ];
+
+  navigationScopes.forEach((item) => {
     const link = document.createElement("a");
     link.href = item.href;
     link.textContent = item.label;
@@ -64,7 +108,12 @@ function setupSiteNavigation() {
     return link;
   });
   chapterNav.replaceChildren(...links);
-  chapterNav.setAttribute("aria-label", currentVolume === "all" ? "首页导航" : `${currentVolume === "1" ? "上" : "下"}册章节导航`);
+  const chapterNavLabel = currentVolume === "all"
+    ? "八年级首页导航"
+    : currentVolume === "9"
+      ? "九年级章节导航"
+      : `${currentVolume === "1" ? "上" : "下"}册章节导航`;
+  chapterNav.setAttribute("aria-label", chapterNavLabel);
 }
 
 setupSiteNavigation();
@@ -143,6 +192,12 @@ function setupChapterToc() {
   title.textContent = "本章目录";
   inner.appendChild(title);
 
+  const progress = document.createElement("span");
+  progress.className = "chapter-toc-progress";
+  progress.setAttribute("aria-live", "polite");
+  progress.textContent = `1 / ${sections.length}`;
+  inner.appendChild(progress);
+
   const links = document.createElement("div");
   links.className = "chapter-toc-links";
 
@@ -187,6 +242,7 @@ function setupChapterToc() {
         link.removeAttribute("aria-current");
       }
     });
+    progress.textContent = `${activeIndex + 1} / ${sections.length}`;
 
     const tocBottom = toc.offsetTop + toc.offsetHeight;
     returnLink.classList.toggle("is-visible", window.scrollY > tocBottom + 240);
@@ -270,6 +326,21 @@ var QUIZ_VERSIONS = {
   chapter11: 2,
   chapter12: 2,
   final2: 2,
+  chapter13: 3,
+  chapter14: 2,
+  chapter15: 2,
+  chapter16: 2,
+  chapter17: 2,
+  chapter18: 2,
+  chapter19: 2,
+  chapter20: 2,
+  chapter21: 2,
+  chapter22: 2,
+  g9moduleA: 2,
+  g9moduleB: 2,
+  g9moduleC: 2,
+  g9moduleD: 2,
+  final9: 2,
 };
 
 function getQuizVersion(quizId) {
@@ -374,11 +445,99 @@ var QUIZ_META = {
     href: "chapters/final-check-volume2.html",
     focus: "力学主线、实验方法和综合计算",
   },
+  chapter13: {
+    title: "内能",
+    href: "chapters/chapter13-internal-energy.html#internal-energy-check",
+    learnHref: "chapters/chapter13-internal-energy.html#specific-heat",
+    focus: "比热容、分子热运动和改变内能的方式",
+  },
+  chapter14: {
+    title: "内能的利用",
+    href: "chapters/chapter14-energy-use.html#energy-use-check",
+    learnHref: "chapters/chapter14-energy-use.html#energy-conservation",
+    focus: "能量转化与守恒、热机、热机效率和模型制作",
+  },
+  chapter15: {
+    title: "电流和电路",
+    href: "chapters/chapter15-circuits.html#circuits-check",
+    learnHref: "chapters/chapter15-circuits.html#complete-circuit",
+    focus: "完整电路、串并联关系和电流规律",
+  },
+  chapter16: {
+    title: "电压与电阻",
+    href: "chapters/chapter16-voltage-resistance.html#voltage-resistance-check",
+    learnHref: "chapters/chapter16-voltage-resistance.html#voltage",
+    focus: "电压规律、电阻、滑动变阻器和调光电路",
+  },
+  chapter17: {
+    title: "欧姆定律",
+    href: "chapters/chapter17-ohms-law.html#ohms-law-check",
+    learnHref: "chapters/chapter17-ohms-law.html#current-relation",
+    focus: "电流规律、欧姆定律、电阻测量和串并联计算",
+  },
+  chapter18: {
+    title: "电功率",
+    href: "chapters/chapter18-electric-power.html#electric-power-check",
+    learnHref: "chapters/chapter18-electric-power.html#electric-energy",
+    focus: "电能、电功率、节约用电和焦耳定律",
+  },
+  chapter19: {
+    title: "生活用电",
+    href: "chapters/chapter19-home-electricity.html#home-electricity-check",
+    learnHref: "chapters/chapter19-home-electricity.html#safety",
+    focus: "安全用电、家庭电路组成和支路设计",
+  },
+  chapter20: {
+    title: "电与磁",
+    href: "chapters/chapter20-electromagnetism.html#electromagnetism-check",
+    learnHref: "chapters/chapter20-electromagnetism.html#magnetism",
+    focus: "磁场、电生磁、电磁铁、电动机和磁生电",
+  },
+  chapter21: {
+    title: "电磁波及其应用",
+    href: "chapters/chapter21-em-waves.html#em-waves-check",
+    learnHref: "chapters/chapter21-em-waves.html#wave-ocean",
+    focus: "电磁波、广播移动通信、卫星和光纤",
+  },
+  chapter22: {
+    title: "能源与可持续发展",
+    href: "chapters/chapter22-sustainable-energy.html#sustainable-energy-check",
+    learnHref: "chapters/chapter22-sustainable-energy.html#energy-status",
+    focus: "能源分类、新能源和节能方案设计",
+  },
+  g9moduleA: {
+    title: "模块 A：热学与能量",
+    href: "chapters/grade9-module-checks.html#module-a",
+    focus: "分子热运动、比热容、内能和热机效率",
+  },
+  g9moduleB: {
+    title: "模块 B：电路规律",
+    href: "chapters/grade9-module-checks.html#module-b",
+    focus: "串并联、电压电流规律、欧姆定律和实验方法",
+  },
+  g9moduleC: {
+    title: "模块 C：电能与生活用电",
+    href: "chapters/grade9-module-checks.html#module-c",
+    focus: "电功率、焦耳定律、电能表和家庭电路安全",
+  },
+  g9moduleD: {
+    title: "模块 D：电磁、通信与能源",
+    href: "chapters/grade9-module-checks.html#module-d",
+    focus: "电生磁、磁生电、电磁波和可持续能源",
+  },
+  final9: {
+    title: "九年级综合检查",
+    href: "chapters/final-check-grade9.html",
+    focus: "十章主线、实验方法和真实情境综合应用",
+  },
 };
+
+var GRADE9_ASSESSMENT_IDS = ["g9moduleA", "g9moduleB", "g9moduleC", "g9moduleD", "final9"];
 
 var VOLUME_PROGRESS_IDS = {
   1: ["chapter1", "chapter2", "chapter3", "chapter4", "chapter5", "chapter6"],
   2: ["chapter7", "chapter8", "chapter9", "chapter10", "chapter11", "chapter12"],
+  9: ["chapter13", "chapter14", "chapter15", "chapter16", "chapter17", "chapter18", "chapter19", "chapter20", "chapter21", "chapter22"],
 };
 
 function getActiveHomeVolume() {
@@ -447,7 +606,9 @@ function applyHomeProgress() {
     const ids = VOLUME_PROGRESS_IDS[summary.dataset.volumeProgress] || [];
     const mastered = ids.filter((id) => isQuizMastered(progress[id])).length;
     const checked = ids.filter((id) => progress[id]).length;
-    summary.textContent = checked ? `已掌握 ${mastered}/6 · 已检查 ${checked}/6` : "尚未开始检查";
+    summary.textContent = checked
+      ? `已掌握 ${mastered}/${ids.length} · 已检查 ${checked}/${ids.length}`
+      : "尚未开始检查";
   });
 }
 
@@ -591,8 +752,10 @@ function resetQuizProgress(scope = "all") {
       localStorage.removeItem(QUIZ_PROGRESS_KEY);
     } else {
       const progress = readQuizProgress();
-      const finalId = scope === "2" ? "final2" : "final";
-      [...VOLUME_PROGRESS_IDS[scope], finalId].forEach((id) => delete progress[id]);
+      const scopeIds = scope === "9"
+        ? [...(VOLUME_PROGRESS_IDS[9] || []), ...GRADE9_ASSESSMENT_IDS]
+        : [...(VOLUME_PROGRESS_IDS[scope] || []), scope === "2" ? "final2" : "final"];
+      scopeIds.filter(Boolean).forEach((id) => delete progress[id]);
       localStorage.setItem(QUIZ_PROGRESS_KEY, JSON.stringify(progress));
     }
   } catch (error) {
@@ -611,14 +774,22 @@ function setupProgressReset() {
 
   resetButtons.forEach((resetButton) => resetButton.addEventListener("click", () => {
     const requestedScope = resetButton.dataset.resetProgress;
-    const scope = requestedScope === "active" ? getActiveHomeVolume() : "all";
+    const scope = requestedScope === "active"
+      ? getActiveHomeVolume()
+      : ["1", "2", "9"].includes(requestedScope)
+        ? requestedScope
+        : "all";
     const hasProgress = Object.keys(readQuizProgress()).length > 0;
     if (!hasProgress) {
       if (resetStatus) resetStatus.textContent = "当前已经是未检查状态。";
       return;
     }
 
-    const scopeLabel = scope === "all" ? "上下册全部" : `${scope === "1" ? "上" : "下"}册`;
+    const scopeLabel = scope === "all"
+      ? "全部"
+      : scope === "9"
+        ? "九年级全一册"
+        : `${scope === "1" ? "上" : "下"}册`;
     const confirmed = window.confirm(`确定要清空${scopeLabel}章节和综合检查的提交记录吗？`);
     if (!confirmed) return;
 
