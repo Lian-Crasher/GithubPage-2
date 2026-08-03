@@ -19,16 +19,22 @@
           <p class="eyebrow">九年级综合检查</p>
           <h1 id="grade9-final-title">把十章知识放进真实问题</h1>
           <p>20 题覆盖热学、电路、电功率、生活用电、电磁通信和能源。题型参考深圳近年九年级物理试卷重新编写；计算题已给出必要数据，错题可直接回到对应章节。</p>
+          <nav class="assessment-anchor-nav assessment-topic-nav" aria-label="跳转到综合检查主题">
+            <a href="#final-topic-thermal">热学与热机</a><a href="#final-topic-circuits">电路与欧姆定律</a><a href="#final-topic-power">电路应用与电功率</a><a href="#final-topic-modern">电磁与通信</a><a href="#final-topic-integrated">能源与综合应用</a>
+          </nav>
         </div>
         <form class="quiz" id="grade9FinalQuiz">
-          <fieldset class="quiz-card"><legend>1. 电热驱蚊器通电后，远处逐渐能闻到气味。最能说明这一现象的是？</legend><label><input type="radio" name="gf1" value="a" /> 温度越高，分子无规则运动越剧烈</label><label><input type="radio" name="gf1" value="b" /> 分子只在受热时才运动</label><label><input type="radio" name="gf1" value="c" /> 气味分子受到重力消失</label></fieldset>
+          <div class="assessment-topic-heading" id="final-topic-thermal"><h2>热学与热机</h2><p>从分子热运动、热量计算走到热机能量转化。</p></div>
+          <fieldset class="quiz-card"><legend>1. 电热驱蚊器通电后，远处逐渐能闻到气味。与未通电时相比，驱蚊器附近温度升高。最能说明这一现象的是？</legend><label><input type="radio" name="gf1" value="a" /> 温度越高，分子无规则运动越剧烈</label><label><input type="radio" name="gf1" value="b" /> 分子只在受热时才运动</label><label><input type="radio" name="gf1" value="c" /> 气味分子受到重力消失</label></fieldset>
           <fieldset class="quiz-card"><legend>2. 质量为 0.50 kg 的水从 20 ℃ 加热到 60 ℃，水的比热容取 4.2×10³ J/(kg·℃)。水吸收多少热量？</legend><label class="quiz-text-row">Q = <input class="quiz-text-input" name="gf2" inputmode="decimal" autocomplete="off" /><span>J</span></label></fieldset>
           <fieldset class="quiz-card"><legend>3. 四冲程汽油机的压缩冲程中，活塞压缩燃气。主要能量转化是？</legend><label><input type="radio" name="gf3" value="a" /> 机械能转化为燃气的内能</label><label><input type="radio" name="gf3" value="b" /> 燃气内能转化为机械能</label><label><input type="radio" name="gf3" value="c" /> 化学能全部转化为电能</label></fieldset>
           <fieldset class="quiz-card"><legend>4. 某热机完全燃烧 0.20 kg 燃料，燃料热值为 3.0×10⁷ J/kg，对外做有用功 1.5×10⁶ J。热机效率是多少？</legend><label class="quiz-text-row">η = <input class="quiz-text-input" name="gf4" inputmode="decimal" autocomplete="off" /><span>%</span></label></fieldset>
+          <div class="assessment-topic-heading" id="final-topic-circuits"><h2>电路基础与欧姆定律</h2><p>把材料、连接方式和基本规律放进计算与判断。</p></div>
           <fieldset class="quiz-card"><legend>5. 多选：关于摩擦起电和电路材料，下列说法正确的是？</legend><label><input type="checkbox" name="gf5" value="transfer" /> 摩擦起电的实质是电子发生转移</label><label><input type="checkbox" name="gf5" value="metal" /> 金属中存在能够定向移动的自由电荷</label><label><input type="checkbox" name="gf5" value="plastic" /> 塑料通常可作为电线外层的绝缘材料</label><label><input type="checkbox" name="gf5" value="create" /> 摩擦会创造出新的电荷</label></fieldset>
           <fieldset class="quiz-card"><legend>6. 两只灯并联，干路电流为 0.80 A，灯 L₁ 支路电流为 0.35 A。灯 L₂ 支路电流是多少？</legend><label class="quiz-text-row">I₂ = <input class="quiz-text-input" name="gf6" inputmode="decimal" autocomplete="off" /><span>A</span></label></fieldset>
           <fieldset class="quiz-card"><legend>7. 两个电阻串联在 12 V 电源上，R₁ 两端电压为 4.5 V。R₂ 两端电压是多少？</legend><label class="quiz-text-row">U₂ = <input class="quiz-text-input" name="gf7" inputmode="decimal" autocomplete="off" /><span>V</span></label></fieldset>
           <fieldset class="quiz-card"><legend>8. 某传感器两端电压为 6.0 V，通过的电流为 3.0 mA。传感器此时的电阻是多少？</legend><label class="quiz-text-row">R = <input class="quiz-text-input" name="gf8" inputmode="decimal" autocomplete="off" /><span>Ω</span></label></fieldset>
+          <div class="assessment-topic-heading" id="final-topic-power"><h2>电路应用与电功率</h2><p>用图像、实验数据和电能表读数解决实际问题。</p></div>
           <fieldset class="quiz-card"><legend>9. 定值电阻的 I-U 图像如下。根据图像判断，当电阻两端电压为 6 V 时，它的电功率是多少？</legend>
             <div class="quiz-figure" aria-label="定值电阻电流随电压成正比，二伏对应零点二安，四伏对应零点四安">
               <svg viewBox="0 0 340 210" role="img" aria-labelledby="grade9IUChartTitle">
@@ -43,19 +49,26 @@
             </div>
             <label class="quiz-text-row">P = <input class="quiz-text-input" name="gf9" inputmode="decimal" autocomplete="off" /><span>W</span></label>
           </fieldset>
-          <fieldset class="quiz-card"><legend>10. 多选：探究“电流与电阻的关系”时，换接不同定值电阻后应怎样操作？</legend><label><input type="checkbox" name="gf10" value="voltage" /> 调节滑动变阻器，使定值电阻两端电压保持不变</label><label><input type="checkbox" name="gf10" value="watch" /> 移动滑片时主要观察电压表</label><label><input type="checkbox" name="gf10" value="record" /> 电压达到设定值后记录电流</label><label><input type="checkbox" name="gf10" value="same-current" /> 每次都要保持电流不变</label></fieldset>
-          <fieldset class="quiz-card"><legend>11. 一只电阻近似不变、标有“220 V 40 W”的灯泡接在 110 V 电源上。它的实际功率约为多少？</legend><label class="quiz-text-row">P实 = <input class="quiz-text-input" name="gf11" inputmode="decimal" autocomplete="off" /><span>W</span></label></fieldset>
-          <fieldset class="quiz-card"><legend>12. 电能表标有“600 imp/(kW·h)”。某用电器单独工作 3 min，指示灯闪烁 30 次。实际功率是多少？</legend><label class="quiz-text-row">P = <input class="quiz-text-input" name="gf12" inputmode="decimal" autocomplete="off" /><span>W</span></label></fieldset>
-          <fieldset class="quiz-card"><legend>13. 两根电阻丝串联，R₁=5 Ω，R₂=10 Ω，通过它们的电流和通电时间相同。忽略散热差异，Q₁∶Q₂ 等于多少？</legend><label><input type="radio" name="gf13" value="a" /> 1∶2</label><label><input type="radio" name="gf13" value="b" /> 2∶1</label><label><input type="radio" name="gf13" value="c" /> 1∶4</label></fieldset>
-          <fieldset class="quiz-card"><legend>14. 多选：关于家庭电路的规范连接，下列说法正确的是？</legend><label><input type="checkbox" name="gf14" value="parallel" /> 家庭用电器通常并联接入电路</label><label><input type="checkbox" name="gf14" value="switch" /> 灯的控制开关应接在火线上</label><label><input type="checkbox" name="gf14" value="earth" /> 三孔插座的接地孔用于连接保护地线</label><label><input type="checkbox" name="gf14" value="fuse-zero" /> 熔断器应只安装在零线上</label></fieldset>
-          <fieldset class="quiz-card"><legend>15. 暴雨导致插座进水，但该支路仍然通电。发现险情后，首先应该怎样做？</legend><label><input type="radio" name="gf15" value="a" /> 在确保自身远离积水和带电体的前提下切断总电源，并请专业人员处理</label><label><input type="radio" name="gf15" value="b" /> 立即赤手拔出插头</label><label><input type="radio" name="gf15" value="c" /> 用湿布擦干插座后继续使用</label></fieldset>
-          <fieldset class="quiz-card"><legend>16. 配对：把电磁装置或现象与主要原理配对。</legend><div class="quiz-select-stack">
-            <label>奥斯特实验<select data-match-group="gf16" data-match-key="oersted"><option value="">请选择</option><option value="current-field">电流周围存在磁场</option><option value="force">通电导体在磁场中受力</option><option value="induction">电磁感应</option></select></label>
-            <label>电动机<select data-match-group="gf16" data-match-key="motor"><option value="">请选择</option><option value="current-field">电流周围存在磁场</option><option value="force">通电导体在磁场中受力</option><option value="induction">电磁感应</option></select></label>
-            <label>发电机<select data-match-group="gf16" data-match-key="generator"><option value="">请选择</option><option value="current-field">电流周围存在磁场</option><option value="force">通电导体在磁场中受力</option><option value="induction">电磁感应</option></select></label>
+          <fieldset class="quiz-card"><legend>10. 排序：探究“电流与电阻的关系”时，完成第一组数据后，换接另一只定值电阻的规范步骤是什么？</legend><div class="quiz-select-stack">
+            <label>第 1 步<select data-order-group="gf10"><option value="">请选择</option><option value="open">断开开关</option><option value="replace">换接新的定值电阻</option><option value="adjust">闭合开关，调节滑动变阻器使电压恢复到设定值</option><option value="record">记录电流</option></select></label>
+            <label>第 2 步<select data-order-group="gf10"><option value="">请选择</option><option value="open">断开开关</option><option value="replace">换接新的定值电阻</option><option value="adjust">闭合开关，调节滑动变阻器使电压恢复到设定值</option><option value="record">记录电流</option></select></label>
+            <label>第 3 步<select data-order-group="gf10"><option value="">请选择</option><option value="open">断开开关</option><option value="replace">换接新的定值电阻</option><option value="adjust">闭合开关，调节滑动变阻器使电压恢复到设定值</option><option value="record">记录电流</option></select></label>
+            <label>第 4 步<select data-order-group="gf10"><option value="">请选择</option><option value="open">断开开关</option><option value="replace">换接新的定值电阻</option><option value="adjust">闭合开关，调节滑动变阻器使电压恢复到设定值</option><option value="record">记录电流</option></select></label>
           </div></fieldset>
-          <fieldset class="quiz-card"><legend>17. 多选：闭合线圈与灵敏电流计相连，条形磁体沿线圈轴线运动。哪些操作会影响感应电流？</legend><label><input type="checkbox" name="gf17" value="speed" /> 改变磁体运动速度</label><label><input type="checkbox" name="gf17" value="direction" /> 改变磁体运动方向</label><label><input type="checkbox" name="gf17" value="strength" /> 换用磁性更强的磁体</label><label><input type="checkbox" name="gf17" value="still" /> 让磁体在线圈中保持静止，会持续产生感应电流</label></fieldset>
-          <fieldset class="quiz-card"><legend>18. 5G 信号属于电磁波。某电磁波在真空中的频率为 1.5×10⁹ Hz，传播速度取 3.0×10⁸ m/s，波长是多少？</legend><label class="quiz-text-row">λ = <input class="quiz-text-input" name="gf18" inputmode="decimal" autocomplete="off" /><span>m</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>11. 一只电阻近似不变、标有“220 V 40 W”的灯泡接在 110 V 电源上。它的实际功率约为多少？</legend><label class="quiz-text-row">P实 = <input class="quiz-text-input" name="gf11" inputmode="decimal" autocomplete="off" /><span>W</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>12. 关闭其他用电器，只让某用电器工作 15 min，电能表示数由 456.70 kW·h 变为 456.95 kW·h。该用电器的实际功率是多少？</legend><label class="quiz-text-row">P = <input class="quiz-text-input" name="gf12" inputmode="decimal" autocomplete="off" /><span>W</span></label></fieldset>
+          <div class="assessment-topic-heading" id="final-topic-modern"><h2>电磁与通信</h2><p>辨认电磁装置的工作原理，并连接到通信技术。</p></div>
+          <fieldset class="quiz-card"><legend>13. 配对：把电磁装置或现象与主要原理配对。</legend><div class="quiz-select-stack">
+            <label>奥斯特实验<select data-match-group="gf13" data-match-key="oersted"><option value="">请选择</option><option value="current-field">电流周围存在磁场</option><option value="force">通电导体在磁场中受力</option><option value="induction">电磁感应</option></select></label>
+            <label>电动机<select data-match-group="gf13" data-match-key="motor"><option value="">请选择</option><option value="current-field">电流周围存在磁场</option><option value="force">通电导体在磁场中受力</option><option value="induction">电磁感应</option></select></label>
+            <label>发电机<select data-match-group="gf13" data-match-key="generator"><option value="">请选择</option><option value="current-field">电流周围存在磁场</option><option value="force">通电导体在磁场中受力</option><option value="induction">电磁感应</option></select></label>
+          </div></fieldset>
+          <fieldset class="quiz-card"><legend>14. 多选：闭合线圈与灵敏电流计相连，条形磁体沿线圈轴线运动。哪些操作会影响感应电流？</legend><label><input type="checkbox" name="gf14" value="speed" /> 改变磁体运动速度</label><label><input type="checkbox" name="gf14" value="direction" /> 改变磁体运动方向</label><label><input type="checkbox" name="gf14" value="strength" /> 换用磁性更强的磁体</label><label><input type="checkbox" name="gf14" value="still" /> 让磁体在线圈中保持静止，会持续产生感应电流</label></fieldset>
+          <fieldset class="quiz-card"><legend>15. 5G 信号属于电磁波。某电磁波在真空中的频率为 1.5×10⁹ Hz，传播速度取 3.0×10⁸ m/s，波长是多少？</legend><label class="quiz-text-row">λ = <input class="quiz-text-input" name="gf15" inputmode="decimal" autocomplete="off" /><span>m</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>16. 多选：手机通信系统中，信息从发送端到接收端通常需要经过哪些处理或设备？</legend><label><input type="checkbox" name="gf16" value="modulation" /> 把信息调制到高频载波上</label><label><input type="checkbox" name="gf16" value="base-station" /> 通过基站接收、转发或连接网络</label><label><input type="checkbox" name="gf16" value="demodulation" /> 接收端解调并还原信息</label><label><input type="checkbox" name="gf16" value="material" /> 必须把声音物质本身搬运到接收端</label></fieldset>
+          <div class="assessment-topic-heading" id="final-topic-integrated"><h2>能源与综合应用</h2><p>把能源分类、供电安全和系统设计放进真实情境。</p></div>
+          <fieldset class="quiz-card"><legend>17. 多选：关于能源与可持续发展，下列说法正确的是？</legend><label><input type="checkbox" name="gf17" value="renewable" /> 风能属于可再生能源</label><label><input type="checkbox" name="gf17" value="nuclear" /> 核电站利用可控核裂变释放的能量</label><label><input type="checkbox" name="gf17" value="efficiency" /> 任何能量转化装置的效率都小于或等于 100%</label><label><input type="checkbox" name="gf17" value="free" /> 风力发电不需要消耗任何能量</label></fieldset>
+          <fieldset class="quiz-card"><legend>18. 某家庭支路接在 220 V 电源上，同时使用 1600 W 电热水壶和 1000 W 电吹风，断路器额定电流为 10 A。忽略功率因数，正确判断是？</legend><label><input type="radio" name="gf18" value="a" /> 总电流约 11.8 A，超过额定值，应减少同时使用的功率</label><label><input type="radio" name="gf18" value="b" /> 总电流约 2.6 A，不会超过额定值</label><label><input type="radio" name="gf18" value="c" /> 只要电器能正常工作，支路就不会过载</label></fieldset>
           <fieldset class="quiz-card"><legend>19. 多选：海上风电为数据中心供电，并利用海水自然冷却。下列分析正确的是？</legend><label><input type="checkbox" name="gf19" value="renewable" /> 风能属于可再生能源</label><label><input type="checkbox" name="gf19" value="distance" /> 缩短输电距离有助于减小线路电阻和输电损耗</label><label><input type="checkbox" name="gf19" value="efficiency" /> 任何能量转化装置效率都小于或等于 100%</label><label><input type="checkbox" name="gf19" value="free" /> 风力发电不需要消耗任何能量</label></fieldset>
           <fieldset class="quiz-card"><legend>20. 湿度检测电路由湿敏电阻 R<sub>H</sub>=40 kΩ 与定值电阻 R=20 kΩ 串联，电源电压为 12 V。电压表并联在定值电阻 R 两端，示数是多少？</legend><label class="quiz-text-row">U<sub>R</sub> = <input class="quiz-text-input" name="gf20" inputmode="decimal" autocomplete="off" /><span>V</span></label></fieldset>
           <button class="primary-action quiz-submit" type="submit">提交九年级综合检查</button>
@@ -67,6 +80,6 @@
     <script src="../scripts/common.js?v=24"></script>
     <script src="../scripts/physics-units.js?v=1"></script>
     <script src="../scripts/quiz.js?v=13"></script>
-    <script src="../scripts/grade9-assessments.js?v=1"></script>
+    <script src="../scripts/grade9-assessments.js?v=2"></script>
   </body>
 </html>

@@ -355,11 +355,19 @@ function setupResistanceMeasureLab() {
   }
   function update() {
     const [voltage, current, resistance] = currentValues();
+    const wiperRatio = (6 - voltage) / (6 - 1.2);
+    const wiperX = 335 + wiperRatio * 115;
+    const wiperLeadX = Math.min(500, wiperX + 30);
     $("#measureVoltageOutput", lab).textContent = `${voltage.toFixed(1)} V`;
     $("#measureCurrentOutput", lab).textContent = `${current.toFixed(2)} A`;
     $("#measureResistanceOutput", lab).textContent = `${resistance.toFixed(2)} Ω`;
     $("#measureAmmeterSvg", lab).textContent = `${current.toFixed(2)} A`;
     $("#measureVoltmeterSvg", lab).textContent = `${voltage.toFixed(1)} V`;
+    $("#measureRheostatActiveSegment", lab).setAttribute("x2", wiperX.toFixed(1));
+    $("#measureRheostatWiper", lab).setAttribute("d", `M530 205H${wiperLeadX.toFixed(1)}L${wiperX.toFixed(1)} 250`);
+    $("#measureRheostatContact", lab).setAttribute("cx", wiperX.toFixed(1));
+    $("#measureRheostatWiperLabel", lab).setAttribute("x", wiperLeadX.toFixed(1));
+    $("#measureCircuitSvg", lab).setAttribute("aria-label", `伏安法电路：滑动变阻器接入 A 端和滑片 P；当前滑片位于电阻丝约 ${Math.round(wiperRatio * 100)}% 处`);
   }
   $("#recordMeasurementButton", lab).addEventListener("click", () => {
     const values = currentValues();
@@ -539,36 +547,59 @@ const extendedQuizConfigs = {
   },
   "ohms-law": {
     quizId: "chapter17",
-    levels: createChapterLayers({ basic: ["o1", "o2", "o9"], application: ["o3", "o4", "o10"], inquiry: ["o5", "o6", "o11"], challenge: ["o7", "o8", "o12"] }),
-    answers: { o1: "a", o2: [".3", "0.3", "0.30", "0.3a"], o3: "a", o4: "a", o5: ["voltage", "circuit"], o6: ["30", "30ω", "30Ω"], o7: "a", o8: ["1", "1.0", "1a"], o9: "a", o10: [".2", "0.2", "0.20", "0.2a"], o11: "a", o12: ["1.5", "1.50", "1.5a"] },
-    questionTypes: { o2: "text", o5: "multi", o6: "text", o8: "text", o10: "text", o12: "text" },
+    levels: createChapterLayers({ basic: ["o1", "o2", "o6"], application: ["o3", "o4", "o7"], inquiry: ["o5", "o9", "o11"], challenge: ["o8", "o10", "o12"] }),
+    answers: { o1: "a", o2: [".3", "0.3", "0.30", "0.3a"], o3: "a", o4: "a", o5: "a", o6: ["30", "30ω", "30Ω"], o7: "a", o8: [".4", "0.4", "0.40", "0.4a"], o9: "a", o10: ["4", "4.0", "4v", "4.0v"], o11: "a", o12: "a" },
+    questionTypes: { o2: "text", o6: "text", o8: "text", o10: "text" },
     answerDetails: {
-      o10: "串联等效电阻 R=10 Ω+20 Ω=30 Ω，I=U/R=6 V÷30 Ω=0.20 A。",
-      o11: "研究 I 与 R 的关系时，要通过滑动变阻器保持被测电阻两端电压不变。",
-      o12: "两支路电流分别为 6 V÷12 Ω=0.5 A、6 V÷6 Ω=1.0 A，干路电流为 1.5 A。",
+      o5: "电源电压不变不代表定值电阻两端电压会自动不变。更换电阻后，应调节滑动变阻器，使电压表示数恢复到 2.0 V，再记录电流。",
+      o8: "断开的 15 Ω 支路原来通过的电流 I=U/R=6 V÷15 Ω=0.40 A，因此干路电流减少 0.40 A。",
+      o9: "三组数据的 U/I 均为 10 Ω；在电阻一定时，电流随电压成正比变化。",
+      o10: "串联总电阻为 30 Ω，电流 I=6 V÷30 Ω=0.20 A，所以 U₂=IR₂=0.20 A×20 Ω=4.0 V。",
+      o11: "由 I=U/R，三次电流分别为 2.0 V÷5 Ω=0.40 A、2.0 V÷10 Ω=0.20 A、2.0 V÷20 Ω=0.10 A。",
+      o12: "两支路电流分别为 0.5 A 和 1.0 A，干路电流为 1.5 A，超过 0.6 A，应选择 0—3 A 量程。",
     },
-    hints: { o1: "前提是电阻一定。", o2: "I=U/R。", o3: "R是导体自身性质。", o4: "电压表测两端，电流表测通过。", o5: "研究I与R时只改变R。", o6: "串联电阻相加。", o7: "并联增加电流通道。", o8: "两支路电流分别为0.6 A和0.4 A。", o9: "注意“同一导体、状态不变”的前提。", o10: "先求串联总电阻，再用 I=U/R。", o11: "控制变量法中只改变电阻。", o12: "先分别求支路电流，再相加。" },
+    hints: { o1: "前提是同一导体的状态和电阻不变。", o2: "使用 I=U/R。", o3: "电阻是导体自身的性质。", o4: "电压表测两端电压，电流表测通过电阻的电流。", o5: "控制变量是定值电阻两端的电压，不是电源电压。", o6: "串联电阻相加。", o7: "并联相当于增加电流通道。", o8: "干路电流减少量等于断开支路原来的电流。", o9: "比较三组数据中的 U/I。", o10: "先求串联电流，再求 20 Ω 电阻两端电压。", o11: "对每个电阻分别使用 I=U/R。", o12: "先求干路电流，再与两个量程的上限比较。" },
     reviewLinks: {
-      ...Object.fromEntries(["o1","o2","o3","o4","o5","o6","o7","o8"].map((key, i) => [key, { href: i < 2 ? "#current-relation" : i < 4 ? "#ohms-law" : i < 6 ? "#resistance-measurement" : "#series-parallel-resistance", label: "回看本章对应互动" }])),
-      o9: { href: "#ohms-law", label: "回看欧姆定律条件" }, o10: { href: "#series-parallel-resistance", label: "回看串联电路计算" },
-      o11: { href: "#current-relation", label: "回看控制变量实验" }, o12: { href: "#series-parallel-resistance", label: "回看并联电路计算" },
+      o1: { href: "#current-relation", label: "回看电流与电压关系" },
+      o2: { href: "#ohms-law", label: "回看欧姆定律计算" },
+      o3: { href: "#ohms-law", label: "回看公式使用边界" },
+      o4: { href: "#resistance-measurement", label: "回看伏安法接线" },
+      o5: { href: "#current-relation", label: "回看控制变量实验" },
+      o6: { href: "#series-parallel-resistance", label: "回看串联等效电阻" },
+      o7: { href: "#series-parallel-resistance", label: "回看并联等效电阻" },
+      o8: { href: "#series-parallel-resistance", label: "回看并联支路电流" },
+      o9: { href: "#current-relation", label: "回看 I-U 图像与数据" },
+      o10: { href: "#series-parallel-resistance", label: "回看串联电路计算" },
+      o11: { href: "#current-relation", label: "回看电流与电阻关系" },
+      o12: { href: "#series-parallel-resistance", label: "回看并联电路计算" },
     },
   },
   "electric-power": {
     quizId: "chapter18",
-    levels: createChapterLayers({ basic: ["p1", "p2", "p9"], application: ["p3", "p4", "p10"], inquiry: ["p5", "p6", "p11"], challenge: ["p7", "p8", "p12"] }),
-    answers: { p1: "a", p2: ["60", "60.0", "60kwh", "60kw·h"], p3: ["880", "880w"], p4: [".5", "0.5", "0.50", "0.5kwh"], p5: ["power", "time", "standby"], p6: "a", p7: "a", p8: ["2400", "2400j"], p9: "a", p10: [".05", "0.05", "0.050", "0.05kwh", "0.05kw·h"], p11: ["pulse", "time", "constant"], p12: ["528000", "5.28e5", "5.28×10^5", "528000j"] },
-    questionTypes: { p2: "text", p3: "text", p4: "text", p5: "multi", p8: "text", p10: "text", p11: "multi", p12: "text" },
+    levels: createChapterLayers({ basic: ["p1", "p2", "p7"], application: ["p3", "p4", "p6"], inquiry: ["p5", "p9", "p11"], challenge: ["p8", "p10", "p12"] }),
+    answers: { p1: "a", p2: ["60", "60.0", "60kwh", "60kw·h"], p3: ["880", "880w"], p4: [".5", "0.5", "0.50", "0.5kwh"], p5: ["meter", "time", "conditions"], p6: "a", p7: "a", p8: ["3000", "3000j"], p9: "a", p10: [".9", "0.9", "0.90", "0.9元"], p11: ["1000", "1000w", "1kw"], p12: ["528000", "5.28e5", "5.28×10^5", "528000j"] },
+    questionTypes: { p2: "text", p3: "text", p4: "text", p5: "multi", p8: "text", p10: "text", p11: "text", p12: "text" },
     answerDetails: {
-      p10: "10 W=0.010 kW，W=Pt=0.010 kW×5 h=0.050 kW·h。",
-      p11: "由脉冲数和电能表脉冲常数求电能，再除以对应时间得到实际功率。",
+      p5: "要比较真实节电效果，应使用电能表数据和实际使用时间，并尽量保证天气、设定温度、房间等条件接近。",
+      p8: "前后两次热量分别为 2²×10×60=2400 J、3²×10×60=5400 J，相差 3000 J。",
+      p10: "30 天用电 W=0.010 kW×5 h×30=1.5 kW·h，电费为 1.5×0.60=0.90 元。",
+      p11: "消耗电能 W=823.41-823.31=0.10 kW·h，时间 t=6 min=0.10 h，所以 P=W/t=1.0 kW=1000 W。",
       p12: "消耗电能 W=UIt=220×5×600=6.6×10⁵ J，吸热 Q=80%W=5.28×10⁵ J。",
     },
-    hints: { p1: "千瓦时是电能单位。", p2: "末示数减初示数。", p3: "P=UI。", p4: "先把1000 W换成1 kW。", p5: "W=Pt。", p6: "Q与I的二次方成正比。", p7: "哪种装置主要把电能转化为内能？", p8: "Q=I²Rt。", p9: "额定功率对应额定电压下的正常工作状态。", p10: "先把 10 W 换成 0.010 kW。", p11: "功率需要电能和时间两类数据。", p12: "先用 W=UIt 求消耗电能，再乘热效率。" },
+    hints: { p1: "千瓦时是电能单位。", p2: "用月末示数减月初示数。", p3: "正常工作时使用 P=UI。", p4: "先把 1000 W 换成 1 kW。", p5: "比较方案要有真实能耗数据，并控制其他主要条件。", p6: "Q 与 I 的二次方成正比。", p7: "哪种装置主要把电能转化为内能？", p8: "分别用 Q=I²Rt 计算两次热量，再相减。", p9: "额定功率对应额定电压下的正常工作状态。", p10: "先求 30 天用电量，再乘电价。", p11: "用电能表示数差除以工作时间。", p12: "先用 W=UIt 求消耗电能，再乘能量转化效率。" },
     reviewLinks: {
-      ...Object.fromEntries(["p1","p2","p3","p4","p5","p6","p7","p8"].map((key, i) => [key, { href: i < 2 ? "#electric-energy" : i < 4 ? "#electric-power" : i < 6 ? "#saving-electricity" : "#joule-law", label: "回看本章对应互动" }])),
-      p9: { href: "#electric-power", label: "回看额定功率" }, p10: { href: "#electric-energy", label: "回看电能计算" },
-      p11: { href: "#saving-electricity", label: "回看用电测量" }, p12: { href: "#joule-law", label: "回看电热综合计算" },
+      p1: { href: "#electric-energy", label: "回看电能单位" },
+      p2: { href: "#electric-energy", label: "回看电能表读数" },
+      p3: { href: "#electric-power", label: "回看电功率计算" },
+      p4: { href: "#electric-energy", label: "回看电能计算" },
+      p5: { href: "#saving-electricity", label: "回看节电方案" },
+      p6: { href: "#joule-law", label: "回看焦耳定律" },
+      p7: { href: "#joule-law", label: "回看电热利用" },
+      p8: { href: "#joule-law", label: "回看电热影响因素" },
+      p9: { href: "#electric-power", label: "回看额定功率" },
+      p10: { href: "#saving-electricity", label: "回看用电方案计算" },
+      p11: { href: "#electric-energy", label: "回看电能表读数" },
+      p12: { href: "#joule-law", label: "回看电热综合计算" },
     },
   },
 };

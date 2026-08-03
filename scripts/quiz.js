@@ -322,7 +322,7 @@ function createQuestionJumpButton(form, key, className = "") {
   return button;
 }
 
-function setupQuizProgress(form, answers, questionTypes, diagnosticLevels = []) {
+function setupQuizProgress(form, answers, questionTypes, diagnosticLevels = [], diagnosticFilterLabel = "能力维度") {
   const keys = Object.keys(answers);
   const panel = document.createElement("section");
   panel.className = "quiz-progress";
@@ -375,7 +375,7 @@ function setupQuizProgress(form, answers, questionTypes, diagnosticLevels = []) 
 
   const levelSelect = document.createElement("select");
   levelSelect.className = "quiz-review-select";
-  levelSelect.setAttribute("aria-label", "按能力层筛选题目");
+  levelSelect.setAttribute("aria-label", `按${diagnosticFilterLabel}筛选题目`);
   const allLevelsOption = document.createElement("option");
   allLevelsOption.value = "all";
   allLevelsOption.textContent = "全部能力层";
@@ -383,7 +383,9 @@ function setupQuizProgress(form, answers, questionTypes, diagnosticLevels = []) 
   diagnosticLevels.forEach((level) => {
     const option = document.createElement("option");
     option.value = level.id;
-    option.textContent = `${level.title}层`;
+    option.textContent = diagnosticFilterLabel === "知识主题"
+      ? level.title
+      : `${level.title}层`;
     levelSelect.appendChild(option);
   });
 
@@ -521,20 +523,22 @@ function getAnswerDiagnosis(form, key, actual, expected, type, detail) {
   return messages.join(" ");
 }
 
-function buildDiagnosticReport(diagnosticLevels, answers, attempts) {
+function buildDiagnosticReport(diagnosticLevels, answers, attempts, diagnosticFilterLabel = "能力维度") {
   if (!diagnosticLevels?.length) return null;
 
   const records = {};
   const section = document.createElement("section");
   section.className = "quiz-diagnostic";
-  section.setAttribute("aria-label", "分层能力报告");
+  section.setAttribute("aria-label", `${diagnosticFilterLabel}报告`);
 
   const heading = document.createElement("h3");
-  heading.textContent = "分层能力报告";
+  heading.textContent = `${diagnosticFilterLabel}报告`;
   section.appendChild(heading);
 
   const intro = document.createElement("p");
-  intro.textContent = "总分之外，再看你在不同能力层上的表现。";
+  intro.textContent = diagnosticFilterLabel === "知识主题"
+    ? "总分之外，再看你在不同知识主题上的表现。"
+    : "总分之外，再看你在不同能力维度上的表现。";
   section.appendChild(intro);
 
   const grid = document.createElement("div");
@@ -565,14 +569,16 @@ function buildDiagnosticReport(diagnosticLevels, answers, attempts) {
   return { element: section, records };
 }
 
-function setupQuiz({ formSelector, resultSelector, answers, hints, badges, successMessage, quizId, reviewLinks = {}, questionTypes = {}, answerDetails = {}, showProgress = false, diagnosticLevels = [] }) {
+function setupQuiz({ formSelector, resultSelector, answers, hints, badges, successMessage, quizId, reviewLinks = {}, questionTypes = {}, answerDetails = {}, showProgress = false, diagnosticLevels = [], diagnosticFilterLabel = "能力维度" }) {
   const form = document.querySelector(formSelector);
   const result = document.querySelector(resultSelector);
   if (!form || !result) return;
 
   shuffleQuizChoices(form);
   result.setAttribute("tabindex", "-1");
-  const progress = showProgress ? setupQuizProgress(form, answers, questionTypes, diagnosticLevels) : null;
+  const progress = showProgress
+    ? setupQuizProgress(form, answers, questionTypes, diagnosticLevels, diagnosticFilterLabel)
+    : null;
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -646,7 +652,7 @@ function setupQuiz({ formSelector, resultSelector, answers, hints, badges, succe
       result.appendChild(list);
     }
 
-    const diagnostic = buildDiagnosticReport(diagnosticLevels, answers, attempts);
+    const diagnostic = buildDiagnosticReport(diagnosticLevels, answers, attempts, diagnosticFilterLabel);
     if (diagnostic) result.appendChild(diagnostic.element);
     progress?.setReviewMode(missed);
 
