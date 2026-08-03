@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="九年级物理第十五章电流和电路预习：两种电荷、完整电路、串并联、电流表和电流规律。" />
+    <title>第十五章 电流和电路</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles/main.css?v=62" />
+  </head>
+  <body data-page="circuits">
+    <header class="topbar">
+      <a class="brand" href="../grade9.html#top" aria-label="回到九年级学习地图"><span class="brand-mark">v</span><span>物理预习站</span></a>
+      <nav class="chapter-nav" aria-label="九年级章节导航"></nav>
+    </header>
+
+    <main>
+      <section class="chapter-showcase grade-nine-showcase" id="chapter-circuits" aria-labelledby="circuits-title">
+        <img src="../assets/chapter15-circuits-hero.webp" alt="电池盒、开关、小灯泡、电流表和导线组成的低压电学实验器材" width="1672" height="941" decoding="async" fetchpriority="high" />
+        <div class="showcase-copy">
+          <p class="eyebrow">九年级全一册 · 第十五章 · 电流和电路</p>
+          <h1 id="circuits-title">先追踪电流路径，再判断谁控制谁</h1>
+          <p>从电荷定向移动认识电流，用完整回路解释灯为什么亮，再比较串联和并联电路中的控制关系与电流规律。</p>
+        </div>
+      </section>
+
+      <section class="learning-band knowledge-bridge" id="circuit-bridge" aria-labelledby="circuit-bridge-title">
+        <div class="section-head compact">
+          <p class="eyebrow">知识桥梁</p>
+          <h2 id="circuit-bridge-title">从八年级的能量转化，走到九年级的电流路径</h2>
+          <p>电源提供电能，用电器把电能转化为光能、内能或机械能；电路必须闭合，才会形成持续电流。</p>
+        </div>
+        <div class="bridge-links">
+          <a href="chapter11-work-energy.html#mechanical-energy"><span>八年级基础</span><strong>识别能量转化</strong><small>能量不会凭空产生或消失</small></a>
+          <span class="bridge-arrow" aria-hidden="true">→</span>
+          <div><span>本章新知</span><strong>电源—用电器—开关—导线</strong><small>四部分组成完整电路</small></div>
+        </div>
+      </section>
+
+      <section class="learning-band alt" id="electric-charge" aria-labelledby="electric-charge-title">
+        <div class="section-head compact">
+          <p class="eyebrow">第 1 节</p>
+          <h2 id="electric-charge-title">两种电荷：同种相斥，异种相吸</h2>
+          <p>摩擦起电不是创造了电荷，而是电子发生转移；与丝绸摩擦的玻璃棒带正电，与毛皮摩擦的橡胶棒带负电。</p>
+        </div>
+        <div class="focus-guide" aria-labelledby="charge-focus-title">
+          <p class="focus-guide-title" id="charge-focus-title">本节抓手</p>
+          <dl class="focus-guide-list">
+            <div class="focus-guide-item" data-focus-type="term"><dt>核心概念</dt><dd><mark class="key-term">正电荷</mark><span aria-hidden="true"> · </span><mark class="key-term">负电荷</mark></dd></div>
+            <div class="focus-guide-item" data-focus-type="rule"><dt>关键规律</dt><dd><strong class="key-rule">同种电荷相互排斥，异种电荷相互吸引</strong></dd></div>
+            <div class="focus-guide-item" data-focus-type="caution"><dt>易错提醒</dt><dd><strong class="key-caution">摩擦起电的实质是电子转移</strong></dd></div>
+          </dl>
+        </div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="interactive-panel charge-lab" id="chargeLab">
+            <div class="panel-topline"><h3>电荷相互作用观察器</h3><span class="tag">点击切换</span></div>
+            <div class="charge-stage" id="chargeStage" data-charge-relation="repel" role="img" aria-label="两个正电荷相互排斥">
+              <div class="charge-object charge-left" id="leftCharge">+</div>
+              <div class="charge-force charge-force-left" aria-hidden="true">←</div>
+              <div class="charge-force charge-force-right" aria-hidden="true">→</div>
+              <div class="charge-object charge-right" id="rightCharge">+</div>
+            </div>
+            <div class="choice-row" role="group" aria-label="选择两个物体所带电荷">
+              <button type="button" class="is-active" aria-pressed="true" data-charge-pair="positive-positive">正、正</button>
+              <button type="button" aria-pressed="false" data-charge-pair="positive-negative">正、负</button>
+              <button type="button" aria-pressed="false" data-charge-pair="negative-negative">负、负</button>
+            </div>
+            <div class="metric-result"><span>作用结果</span><strong id="chargeRelationOutput">相互排斥</strong></div>
+            <p class="feedback" id="chargeFeedback" aria-live="polite">两个物体都带正电，属于同种电荷，因此相互排斥。</p>
+          </div>
+          <div class="knowledge-panel">
+            <h3>判断带电与电荷种类</h3>
+            <dl class="concept-compare">
+              <div><dt>吸引轻小物体</dt><dd>能说明物体带电，但不能单独判断所带电荷种类。</dd></div>
+              <div><dt>相互排斥</dt><dd>两个物体一定带同种电荷，是判断带电的可靠现象。</dd></div>
+              <div><dt>验电器</dt><dd>利用同种电荷相互排斥的原理检验物体是否带电。</dd></div>
+            </dl>
+            <p class="note-callout">带电体也可能吸引不带电的轻小物体，因此“相互吸引”不能直接证明两物体带异种电荷。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="learning-band" id="complete-circuit" aria-labelledby="complete-circuit-title">
+        <div class="section-head compact">
+          <p class="eyebrow">第 2 节</p>
+          <h2 id="complete-circuit-title">电流和电路：闭合回路才有持续电流</h2>
+          <p>正电荷定向移动的方向规定为电流方向；在电源外部，电流从正极经用电器流向负极。</p>
+        </div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="interactive-panel basic-circuit-lab" id="basicCircuitLab">
+            <div class="panel-topline"><h3>通路、断路与短路</h3><span class="tag">低压模型</span></div>
+            <div class="basic-circuit-stage" id="basicCircuitStage" data-circuit-state="closed" role="img" aria-label="开关闭合形成通路，小灯泡发光">
+              <div class="basic-battery" aria-hidden="true"><span>+</span><span>−</span></div>
+              <div class="basic-path" aria-hidden="true"></div>
+              <div class="basic-switch" aria-hidden="true"><i></i></div>
+              <div class="basic-lamp" aria-hidden="true"><i></i></div>
+              <div class="short-path" aria-hidden="true"></div>
+              <div class="basic-current-arrows" aria-hidden="true">
+                <i class="arrow-top">→</i><i class="arrow-right">↓</i><i class="arrow-bottom">←</i><i class="arrow-left">↑</i><i class="arrow-short">↓</i>
+              </div>
+            </div>
+            <div class="choice-row" role="group" aria-label="选择电路状态">
+              <button type="button" class="is-active" aria-pressed="true" data-basic-state="closed">通路</button>
+              <button type="button" aria-pressed="false" data-basic-state="open">断路</button>
+              <button type="button" aria-pressed="false" data-basic-state="short">短路</button>
+            </div>
+            <div class="metric-result split"><span>灯泡 <strong id="basicLampOutput">发光</strong></span><span>电源风险 <strong id="basicRiskOutput">正常</strong></span></div>
+            <p class="feedback" id="basicCircuitFeedback" aria-live="polite">开关闭合且电流经过灯泡，形成通路，灯泡发光。</p>
+          </div>
+          <div class="knowledge-panel">
+            <h3>完整电路的四部分</h3>
+            <div class="circuit-symbol-strip" aria-label="电路四个基本组成部分">
+              <article><span class="symbol-battery" aria-hidden="true"></span><strong>电源</strong><small>提供电能</small></article>
+              <article><span class="symbol-lamp" aria-hidden="true"></span><strong>用电器</strong><small>消耗电能</small></article>
+              <article><span class="symbol-switch" aria-hidden="true"></span><strong>开关</strong><small>控制通断</small></article>
+              <article><span class="symbol-wire" aria-hidden="true"></span><strong>导线</strong><small>形成路径</small></article>
+            </div>
+            <p class="note-callout danger-note"><strong>安全边界：</strong>网页只模拟低压课堂电路，<strong class="key-caution">绝不能把实验导线接入家庭插座</strong>。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="learning-band alt" id="series-parallel" aria-labelledby="series-parallel-title">
+        <div class="section-head compact">
+          <p class="eyebrow">第 3 节</p>
+          <h2 id="series-parallel-title">串联与并联：看电流有几条路径</h2>
+          <p>不要只看元件摆放位置。串联只有一条电流路径，并联从分支点到汇合点之间有多条路径。</p>
+        </div>
+        <div class="interactive-panel circuit-lab" id="circuitLab">
+          <div class="panel-topline"><h3>电流路径与故障观察器</h3><span class="tag">示例电流表读数</span></div>
+          <div class="circuit-layout">
+            <div class="physics-diagram circuit-diagram" id="circuitDiagram" role="img" aria-label="两只小灯泡串联，开关闭合，电路中各处示例电流为零点二安">
+              <svg viewBox="0 0 720 390" aria-hidden="true">
+                <defs>
+                  <marker id="circuitArrowHead" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 0 L6 3 L0 6 Z" class="circuit-arrow-head" />
+                  </marker>
+                </defs>
+                <g id="seriesCircuitGroup">
+                  <path class="circuit-wire" d="M120 92 H284 M350 92 H582 V296 H430 M390 296 H120 V92" />
+                  <line x1="284" y1="92" x2="318" y2="92" class="switch-contact" />
+                  <line id="seriesSwitchBlade" x1="318" y1="92" x2="350" y2="92" class="switch-blade" />
+                  <g class="ammeter-symbol"><circle cx="120" cy="194" r="34" /><text x="120" y="205" text-anchor="middle">A</text></g>
+                  <g id="seriesLamp1" class="lamp-symbol is-on"><circle cx="582" cy="174" r="34" /><path d="M558 150 L606 198 M606 150 L558 198" /></g>
+                  <g id="seriesL1Break" class="circuit-break-mark" hidden><path d="M560 196 L578 178 M586 170 L604 152" /><text x="540" y="130">断点</text></g>
+                  <g id="seriesLamp2" class="lamp-symbol is-on"><circle cx="582" cy="260" r="34" /><path d="M558 236 L606 284 M606 236 L558 284" /></g>
+                  <g class="battery-symbol"><line x1="390" y1="266" x2="390" y2="326" /><line x1="430" y1="278" x2="430" y2="314" /><text x="378" y="258">+</text><text x="430" y="258">−</text></g>
+                  <g class="current-arrow-group" id="seriesCurrentArrows">
+                    <path d="M350 296 H292" /><path d="M120 258 V218" /><path d="M172 92 H232" /><path d="M582 112 V146" />
+                  </g>
+                  <text x="360" y="360" text-anchor="middle" class="diagram-note">串联：一条路径</text>
+                </g>
+
+                <g id="parallelCircuitGroup" hidden>
+                  <path class="circuit-wire" d="M104 86 H205 M260 86 V226 M260 148 H560 M260 226 H560 M560 148 V226 M560 187 H610 V306 H510 M470 306 H104 V86" />
+                  <line x1="205" y1="86" x2="230" y2="86" class="switch-contact" />
+                  <line id="parallelSwitchBlade" x1="230" y1="86" x2="260" y2="86" class="switch-blade" />
+                  <g class="ammeter-symbol"><circle cx="152" cy="86" r="34" /><text x="152" y="97" text-anchor="middle">A</text></g>
+                  <circle cx="260" cy="148" r="7" class="junction-dot" /><circle cx="260" cy="226" r="7" class="junction-dot" />
+                  <circle cx="560" cy="148" r="7" class="junction-dot" /><circle cx="560" cy="226" r="7" class="junction-dot" />
+                  <g id="parallelLamp1" class="lamp-symbol is-on"><circle cx="410" cy="148" r="34" /><path d="M386 124 L434 172 M434 124 L386 172" /></g>
+                  <g id="parallelL1Break" class="circuit-break-mark" hidden><path d="M388 170 L406 152 M414 144 L432 126" /><text x="410" y="108" text-anchor="middle">断点</text></g>
+                  <g id="parallelLamp2" class="lamp-symbol is-on"><circle cx="410" cy="226" r="34" /><path d="M386 202 L434 250 M434 202 L386 250" /></g>
+                  <g class="battery-symbol"><line x1="470" y1="276" x2="470" y2="336" /><line x1="510" y1="288" x2="510" y2="324" /><text x="458" y="268">+</text><text x="510" y="268">−</text></g>
+                  <g class="current-arrow-group" id="parallelMainArrows"><path d="M360 306 H302" /><path d="M104 258 V218" /><path d="M560 187 H602" /></g>
+                  <g class="current-arrow-group" id="parallelL1Arrows"><path d="M286 148 H342" /><path d="M476 148 H532" /></g>
+                  <g class="current-arrow-group" id="parallelL2Arrows"><path d="M286 226 H342" /><path d="M476 226 H532" /></g>
+                  <text x="360" y="360" text-anchor="middle" class="diagram-note">并联：从分支点到汇合点有两条路径</text>
+                </g>
+              </svg>
+            </div>
+            <div class="circuit-readout" aria-live="polite">
+              <span>电路状态</span><strong id="circuitStateOutput">串联 · 通路</strong>
+              <dl>
+                <div><dt>干路电流 I</dt><dd id="mainCurrentOutput">0.20 A</dd></div>
+                <div><dt id="lamp1CurrentLabel">通过 L1</dt><dd><span id="lamp1CurrentOutput">0.20 A</span> · <span id="lamp1StateOutput">发光</span></dd></div>
+                <div><dt id="lamp2CurrentLabel">通过 L2</dt><dd><span id="lamp2CurrentOutput">0.20 A</span> · <span id="lamp2StateOutput">发光</span></dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="control-group-label">连接方式</div>
+          <div class="choice-row" role="group" aria-label="选择灯泡连接方式">
+            <button type="button" class="is-active" aria-pressed="true" data-circuit-mode="series">串联</button>
+            <button type="button" aria-pressed="false" data-circuit-mode="parallel">并联</button>
+          </div>
+          <div class="circuit-toggle-row">
+            <label><input id="circuitSwitchToggle" type="checkbox" checked /> 闭合总开关</label>
+            <label><input id="lampFaultToggle" type="checkbox" /> 模拟 L1 灯丝断路</label>
+          </div>
+          <p class="feedback" id="circuitFeedback">串联电路只有一条路径；任意一处断开，两灯都熄灭。</p>
+        </div>
+      </section>
+
+      <section class="learning-band" id="current-measurement" aria-labelledby="current-measurement-title">
+        <div class="section-head compact">
+          <p class="eyebrow">第 4 节</p>
+          <h2 id="current-measurement-title">电流的测量：先认量程，再按分度值读数</h2>
+          <p><mark class="key-term">电流表</mark>相当于电阻很小的导线，<strong class="key-rule">必须与被测电路串联</strong>，<strong class="key-caution">不能直接接到电源两极</strong>。</p>
+        </div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="interactive-panel ammeter-lab" id="ammeterLab">
+            <div class="panel-topline"><h3>电流表读数练习</h3><span class="tag">30小格表盘</span></div>
+            <div class="ammeter-stage" id="ammeterStage" role="img" aria-label="电流表使用0到0.6安量程，指针指在第18小格，读数0.36安">
+              <svg viewBox="0 0 520 280" aria-hidden="true">
+                <path d="M80 230 A180 180 0 0 1 440 230" class="ammeter-scale" />
+                <g class="ammeter-ticks" id="ammeterTicks"></g>
+                <text x="74" y="260">0</text>
+                <text id="ammeterMidLabel" x="260" y="42" text-anchor="middle">0.3</text>
+                <text id="ammeterMaxLabel" x="446" y="260">0.6</text>
+                <text x="260" y="135" text-anchor="middle" class="ammeter-unit">A</text>
+                <line id="ammeterReverseMark" x1="80" y1="230" x2="92" y2="274" class="ammeter-reverse-mark" hidden />
+                <line id="ammeterNeedle" x1="260" y1="230" x2="305" y2="92" class="ammeter-needle" />
+                <circle cx="260" cy="230" r="14" class="ammeter-pivot" />
+                <text x="180" y="272" text-anchor="middle" class="terminal-positive">+</text>
+                <text x="340" y="272" text-anchor="middle">−</text>
+              </svg>
+            </div>
+            <div class="choice-row" role="group" aria-label="选择电流表量程">
+              <button type="button" class="is-active" aria-pressed="true" data-ammeter-range="0.6">0～0.6 A</button>
+              <button type="button" aria-pressed="false" data-ammeter-range="3">0～3 A</button>
+            </div>
+            <label class="slider-label" for="ammeterDivisionSlider">指针位置 <output id="ammeterDivisionOutput">第 18 小格</output></label>
+            <input id="ammeterDivisionSlider" type="range" min="0" max="30" value="18" step="1" />
+            <label class="inline-check"><input id="ammeterPolarityToggle" type="checkbox" checked /> 电流从“+”接线柱流入</label>
+            <div class="metric-result split"><span>分度值 <strong id="ammeterDivisionValue">0.02 A</strong></span><span>读数 <strong id="ammeterReadingOutput">0.36 A</strong></span></div>
+            <p class="feedback" id="ammeterFeedback" aria-live="polite">读数=18格×0.02 A/格=0.36 A。</p>
+          </div>
+          <div class="knowledge-panel">
+            <h3>电流表四项检查</h3>
+            <ol class="step-list">
+              <li>根据估计电流选择合适量程。</li>
+              <li>电流表与被测部分串联。</li>
+              <li>电流从正接线柱流入、负接线柱流出。</li>
+              <li>先认量程和分度值，再读取指针位置。</li>
+            </ol>
+            <p class="note-callout">若不知道电流大小，应先选较大量程试触；指针偏转较小时，再换用较小量程提高读数精度。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="learning-band alt" id="current-laws" aria-labelledby="current-laws-title">
+        <div class="section-head compact">
+          <p class="eyebrow">第 5 节</p>
+          <h2 id="current-laws-title">串、并联电路中电流的规律</h2>
+          <p><strong class="key-rule">串联电路各处电流相等；并联电路干路电流等于各支路电流之和</strong>。</p>
+        </div>
+        <div class="two-column grade-nine-learning-grid">
+          <div class="interactive-panel current-law-lab" id="currentLawLab">
+            <div class="panel-topline"><h3>电流关系量化观察器</h3><span class="tag">示例数据</span></div>
+            <div class="choice-row" role="group" aria-label="选择电路连接方式">
+              <button type="button" class="is-active" aria-pressed="true" data-current-law-mode="series">串联</button>
+              <button type="button" aria-pressed="false" data-current-law-mode="parallel">并联</button>
+            </div>
+            <label class="slider-label" for="currentOneSlider"><span id="currentOneLabel">电路电流 I</span> <output id="currentOneOutput">0.30 A</output></label>
+            <input id="currentOneSlider" type="range" min="0.10" max="0.60" value="0.30" step="0.05" />
+            <div id="currentTwoControl" hidden>
+              <label class="slider-label" for="currentTwoSlider">支路电流 I₂ <output id="currentTwoOutput">0.20 A</output></label>
+              <input id="currentTwoSlider" type="range" min="0.10" max="0.60" value="0.20" step="0.05" />
+            </div>
+            <div class="current-flow-bars" id="currentFlowBars" data-law-mode="series" role="img" aria-label="串联电路中I、I1、I2都等于0.30安">
+              <article><span class="current-bar"><i id="mainCurrentBar"></i></span><strong>I</strong><small id="mainLawOutput">0.30 A</small></article>
+              <article><span class="current-bar"><i id="firstCurrentBar"></i></span><strong>I₁</strong><small id="firstLawOutput">0.30 A</small></article>
+              <article><span class="current-bar"><i id="secondCurrentBar"></i></span><strong>I₂</strong><small id="secondLawOutput">0.30 A</small></article>
+            </div>
+            <p class="formula-callout"><strong id="currentLawFormula">I = I₁ = I₂</strong><span id="currentLawExplanation">串联只有一条电流路径。</span></p>
+            <p class="feedback" id="currentLawFeedback" aria-live="polite">改变电流，三个测量位置的示例读数始终相等。</p>
+          </div>
+          <div class="current-law-board">
+            <article><span>串联</span><strong>I = I₁ = I₂</strong><p>同一条路径上，各处电流相等。</p></article>
+            <article><span>并联</span><strong>I = I₁ + I₂</strong><p>干路电流等于各支路电流之和。</p></article>
+          </div>
+        </div>
+        <div class="exam-grid">
+          <article class="exam-card"><span class="tag">拆下一只灯</span><h3>先看连接方式</h3><p>串联中另一只也熄灭；并联中完好的另一支路仍可工作。</p></article>
+          <article class="exam-card"><span class="tag">开关控制</span><h3>位置决定控制范围</h3><p>并联干路开关控制全部支路，支路开关只控制所在支路。</p></article>
+          <article class="exam-card"><span class="tag">实物图</span><h3>沿路径逐段检查</h3><p>先从电源正极出发，依次经过元件，最终回到电源负极。</p></article>
+        </div>
+      </section>
+
+      <section class="check-band" id="circuits-check" aria-labelledby="circuits-check-title">
+        <div class="section-head"><p class="eyebrow">第十五章分层检查</p><h2 id="circuits-check-title">能沿电流路径读懂电路吗？</h2><p>依次完成基础、应用、探究和挑战四层，每次只提交当前层。</p></div>
+        <form class="quiz" id="grade9Quiz">
+          <fieldset class="quiz-card"><legend>1. 一个能让小灯泡持续发光的基本电路，必须包含哪些部分？</legend><label><input type="radio" name="c1" value="a" /> 电源、用电器、开关和导线</label><label><input type="radio" name="c1" value="b" /> 只有电源和灯泡</label><label><input type="radio" name="c1" value="c" /> 电流表、电压表和导线</label></fieldset>
+          <fieldset class="quiz-card"><legend>2. 在电源外部，规定的电流方向是？</legend><label><input type="radio" name="c2" value="a" /> 从电源正极经用电器流向负极</label><label><input type="radio" name="c2" value="b" /> 从电源负极经用电器流向正极</label><label><input type="radio" name="c2" value="c" /> 与自由电子移动方向始终相同</label></fieldset>
+          <fieldset class="quiz-card"><legend>3. 判断两个灯泡是否并联，最可靠的依据是？</legend><label><input type="radio" name="c3" value="a" /> 电流从分支点到汇合点有两条灯泡支路</label><label><input type="radio" name="c3" value="b" /> 两个灯泡画在同一行</label><label><input type="radio" name="c3" value="c" /> 两个灯泡亮度相同</label></fieldset>
+
+          <fieldset class="quiz-card"><legend>4. 两只灯泡串联，电流表测得通过 L1 的电流为 0.24 A。通过 L2 的电流是多少？</legend><label class="quiz-text-row">I₂ = <input class="quiz-text-input" name="c4" inputmode="decimal" autocomplete="off" /><span>A</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>5. 两灯并联，干路电流为 0.70 A，通过 L1 的电流为 0.28 A。通过 L2 的电流是多少？</legend><label class="quiz-text-row">I₂ = <input class="quiz-text-input" name="c5" inputmode="decimal" autocomplete="off" /><span>A</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>6. 关于电流表的接法，正确的是？</legend><label><input type="radio" name="c6" value="a" /> 与被测电路串联，电流正进负出</label><label><input type="radio" name="c6" value="b" /> 与被测电路并联，可直接接电源两极</label><label><input type="radio" name="c6" value="c" /> 无需选择量程，接线柱可以任意连接</label></fieldset>
+
+          <fieldset class="quiz-card"><legend>7. 连接含电流表的实验电路时，哪些操作正确？（多选）</legend><label><input type="checkbox" name="c7" value="open" /> 连接时开关保持断开</label><label><input type="checkbox" name="c7" value="range" /> 先估计电流并选择量程</label><label><input type="checkbox" name="c7" value="polarity" /> 检查电流从正接线柱流入</label><label><input type="checkbox" name="c7" value="direct" /> 为试量程，把电流表直接接在电源两极</label></fieldset>
+          <fieldset class="quiz-card"><legend>8. 排序：完成一个低压小灯泡电流测量实验，合理顺序是什么？</legend><div class="quiz-select-stack"><label>第 1 步<select data-order-group="c8"><option value="">请选择</option><option value="connect">断开开关，按电路图连接并检查</option><option value="close">确认无误后闭合开关</option><option value="read">认清量程和分度值后读数</option></select></label><label>第 2 步<select data-order-group="c8"><option value="">请选择</option><option value="connect">断开开关，按电路图连接并检查</option><option value="close">确认无误后闭合开关</option><option value="read">认清量程和分度值后读数</option></select></label><label>第 3 步<select data-order-group="c8"><option value="">请选择</option><option value="connect">断开开关，按电路图连接并检查</option><option value="close">确认无误后闭合开关</option><option value="read">认清量程和分度值后读数</option></select></label></div></fieldset>
+          <fieldset class="quiz-card"><legend>9. 两只相同灯泡接在同一电源上。断开 L1 所在位置后，L2 仍然发光。哪些判断正确？（多选）</legend><label><input type="checkbox" name="c9" value="parallel" /> 两灯原来是并联</label><label><input type="checkbox" name="c9" value="independent" /> 两支路可以独立工作</label><label><input type="checkbox" name="c9" value="series" /> 两灯原来是串联</label><label><input type="checkbox" name="c9" value="no-current" /> 干路中一定没有电流</label></fieldset>
+
+          <fieldset class="quiz-card"><legend>10. 智能门锁有“密码正确”和“指纹正确”两种开门方式，任意一种验证成功都能让电动机工作。把两种验证开关看作 S1、S2，它们应怎样连接后再与电动机组成电路？</legend><label><input type="radio" name="c10" value="a" /> S1、S2 并联后控制电动机</label><label><input type="radio" name="c10" value="b" /> S1、S2 串联后控制电动机</label><label><input type="radio" name="c10" value="c" /> 两个开关都直接连接电源两极</label></fieldset>
+          <fieldset class="quiz-card"><legend>11. 两条并联支路中的电流分别为 0.35 A 和 0.45 A，干路电流是多少？</legend><label class="quiz-text-row">I=<input class="quiz-text-input" name="c11" inputmode="decimal" autocomplete="off" /><span>A</span></label></fieldset>
+          <fieldset class="quiz-card"><legend>12. 某设备只有在“防护门已关闭”和“启动按钮已按下”两个条件同时满足时才工作。把两个条件看作开关 S1、S2，它们应怎样连接？</legend><label><input type="radio" name="c12" value="a" /> S1、S2 串联</label><label><input type="radio" name="c12" value="b" /> S1、S2 并联</label><label><input type="radio" name="c12" value="c" /> 两开关都直接并联在电源两端</label></fieldset>
+          <button class="primary-action quiz-submit" type="submit">提交第十五章检查</button>
+          <div class="quiz-result" id="grade9QuizResult" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer"><p>九年级物理全一册预习 · 第十五章 电流和电路</p></footer>
+    <script src="../scripts/common.js?v=24"></script>
+    <script src="../scripts/physics-units.js?v=1"></script>
+    <script src="../scripts/quiz.js?v=13"></script>
+    <script src="../scripts/chapter-grade9.js?v=7"></script>
+  </body>
+</html>
