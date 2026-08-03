@@ -6064,6 +6064,21 @@ main > section[id]:not(.chapter-showcase) {
   border-radius: 6px;
 }
 
+.grade9-final-check .assessment-topic-nav a {
+  color: #244056;
+  background: #fff;
+  border-color: #7baebd;
+  box-shadow: 0 2px 0 rgba(36, 64, 86, 0.08);
+}
+
+.grade9-final-check .assessment-topic-nav a:hover,
+.grade9-final-check .assessment-topic-nav a:focus-visible {
+  color: #0d4f49;
+  background: #dff4f1;
+  border-color: #0d8c7f;
+  box-shadow: 0 3px 0 rgba(13, 140, 127, 0.16);
+}
+
 .assessment-anchor-nav a:hover,
 .assessment-anchor-nav a:focus-visible {
   color: #0d4f49;
